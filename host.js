@@ -42,17 +42,48 @@ const CHAT_URL = 'https://robin-chat.xhu-780.workers.dev/';
   }
 
   const synth = window.speechSynthesis;
+  let reading = 0, current = [];          // "current" keeps the speech alive until it ends
+  const tell = text => {                  // shows a message at the top of the app
+    document.getElementById('noteText').textContent = text;
+    document.getElementById('note').hidden = !text;
+    if (text) scrollTo(0, 0);
+  };
+  const chinese = () => {
+    const all = synth.getVoices(), find = re => all.find(v => re.test(v.lang));
+    return { none: all.length > 0 && !find(/^(zh|cmn|yue)/i), voice: find(/^(zh|cmn)[-_](Hans[-_])?CN/i) || find(/^(zh|cmn)/i) };
+  };
   const tts = synth && {
     speak: (text, { rate = 1 } = {}) => new Promise((ok, no) => {
-      synth.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-CN'; u.rate = rate;
-      const v = synth.getVoices().find(v => /^zh[-_]CN/i.test(v.lang)); if (v) u.voice = v;
-      u.onend = ok; u.onerror = () => no(err('failed'));
-      synth.speak(u);
+      const id = ++reading, { none, voice } = chinese();
+      if (none) { tell('这部手机还没有中文语音。请家人在手机设置里的“文字转语音”下载中文语音。'); return no(err('failed')); }
+      const parts = (text.match(/[^。！？!?\n]+[。！？!?\n]*/g) || [text]).filter(t => t.trim());
+      let started = false, watch;
+      const stopWith = () => { clearTimeout(watch); no(err('failed')); };
+      const begin = () => {
+        if (id !== reading) return stopWith();
+        current = parts.map((t, n) => {
+          const u = new SpeechSynthesisUtterance(t);
+          u.lang = voice?.lang.replace('_', '-') || 'zh-CN'; u.rate = rate; if (voice) u.voice = voice;
+          u.onstart = () => { if (!started) { started = true; clearTimeout(watch); tell(''); } };
+          u.onend = () => { if (n === parts.length - 1) { clearTimeout(watch); ok(); } };
+          u.onerror = e => {
+            if (id === reading && !/interrupted|canceled/.test(e.error)) tell('读不出声音（' + e.error + '）。请再点一次“读给我听”。');
+            stopWith();
+          };
+          return u;
+        });
+        current.forEach(u => synth.speak(u));
+        synth.resume();
+        watch = setTimeout(() => {
+          if (id === reading && !started) { tell('没有读出声音。请关掉静音，调大音量，再点一次“读给我听”。'); synth.cancel(); stopWith(); }
+        }, 5000);
+      };
+      // Some phones ignore speech that starts in the same instant as a cancel.
+      if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(begin, 200); } else begin();
     }),
-    stop: () => synth.cancel()
+    stop: () => { reading++; if (synth.speaking || synth.pending) synth.cancel(); }
   };
+  synth?.getVoices();                     // asks the phone to load its voices early
   // Phones only allow speech after a tap, so say one word when automatic reading is turned on.
   document.addEventListener('click', e => {
     if (e.target.id === 'aloud' && e.target.getAttribute('aria-pressed') === 'true') tts.speak('好的').catch(() => {});
