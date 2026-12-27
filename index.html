@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知更鸟来了</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-title" content="知更鸟">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1812);--ink:light-dark(#1d1a14,#fbf5e6);--soft:light-dark(#4d473b,#d8cfba);--sun:light-dark(#ffd23f,#4a3800);--panel:light-dark(#fff3c4,#2c2719);--btn:light-dark(#1f2f52,#ffd23f);--onbtn:light-dark(#fff,#1d1a14);--red:light-dark(#b8300f,#ff9a7a);--line:light-dark(#8b826e,#8f856e);--good:light-dark(#d5ecc8,#31501f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{font-size:20px}html[data-size="2"]{font-size:23px}html[data-size="3"]{font-size:26px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.2;text-wrap:balance}h2{font-size:1.5rem;line-height:1.15}h3{font-size:1.15rem}
+h1:focus{outline:none}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(4vw,16px)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:56px;padding:.5rem 1.1rem;border-radius:12px;border:2px solid var(--btn);background:var(--bg);color:var(--ink);font-weight:700}
+button.main{background:var(--btn);color:var(--onbtn)}
+button[aria-pressed=true]{background:var(--btn);color:var(--onbtn)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="robin" viewBox="0 0 130 120">
+<path d="M20 78 L2 96 L12 100 L36 88Z" fill="#59422c"/><path d="M62 104v13m-6 0h13M78 104v13m-6 0h13" stroke="#3c2b1b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M18 82C20 50 44 40 56 24 66 8 98 6 106 28c4 12 4 22 4 32 0 30-18 46-44 46-24 0-42-8-48-24Z" fill="#7d6044"/>
+<path d="M66 106c26 0 44-16 44-46-10 18-34 24-52 34 0 6 2 12 8 12Z" fill="#f6ecd9"/>
+<path d="M76 34c4-16 26-18 32 0 4 22 4 38-8 48-10 8-26 8-32-4-6-14 4-26 8-44Z" fill="#d9481c"/><path d="M104 28c6 22 6 44-4 54-8 6-18 7-24 3 20-6 28-28 28-57Z" fill="#b8350f"/>
+<path d="M22 80c8-22 26-30 38-28 4 18-8 36-32 36Z" fill="#59422c"/>
+<path d="M107 30l19 6-18 7Z" fill="#33291d"/><circle cx="94" cy="28" r="5.5" fill="#17110a"/><circle cx="96" cy="26" r="1.8" fill="#fff"/></symbol></svg>
+
+<style>
+.top{background:var(--sun)}.top .row{justify-content:space-between;padding-block:14px}
+.brand{font-weight:700;font-size:1.15rem}.top button{background:transparent;border-color:var(--ink)}
+#note{background:var(--panel);padding-block:10px}
+</style>
+<header class="top"><div class="wrap row"><span class="brand">知更鸟来了</span><span class="row"><button id="homeBtn" hidden>回首页</button><button id="aboutBtn">我的资料</button></span></div></header>
+<div id="note" role="status" hidden><p class="wrap" id="noteText"></p></div>
+
+<main>
+<style>
+.hero{background:var(--sun);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:end}
+.hello{padding-block:10px 36px;align-self:center}.date{font-size:1.15rem;margin-top:10px}
+.say{margin-top:22px;background:var(--bg);border-radius:18px;padding:16px 20px;font-size:1.15rem;position:relative}
+.say::after{content:"";position:absolute;right:-16px;top:50%;border:10px solid transparent;border-left-color:var(--bg);border-right:0;border-left-width:17px}
+.scene{display:block;width:100%;height:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-block:28px}
+.big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;text-align:left;padding:22px;border-radius:20px;font-weight:400;background:var(--btn);color:var(--onbtn)}
+.big strong{display:block;font-size:1.45rem;line-height:1.15}.big svg{width:84px;height:84px}
+.big.talk{background:#b8300f;border-color:#b8300f;color:#fff}
+.week{padding-block:4px 44px}.week ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.week li{text-align:center;background:var(--panel);border-radius:12px;padding:10px 2px}.week li.on{background:var(--good)}.week li.now{box-shadow:inset 0 0 0 3px var(--btn)}
+.week b{display:block}.week svg{width:32px;height:32px;display:block;margin:4px auto 0}
+@media(max-width:680px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.hello{padding-block:4px 12px}.say{margin-top:14px}.say::after{right:44px;top:100%;border:10px solid transparent;border-top:16px solid var(--bg);border-bottom:0}.two{grid-template-columns:minmax(0,1fr)}.scene{max-height:270px}.big svg{width:64px;height:64px}}
+</style>
+<section id="v-home">
+<div class="hero"><div class="wrap">
+<div class="hello"><h1 id="hi" tabindex="-1">您好</h1><p class="date" id="date"></p><p class="say" id="say">请稍等，正在打开今天的内容。</p></div>
+<svg class="scene" viewBox="0 0 520 360" role="img" aria-label="一只知更鸟站在窗台上，旁边有一杯热茶">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#7cc4e8"/><stop id="s2" offset="1" stop-color="#fbe3b0"/></linearGradient><clipPath id="pane"><rect x="66" y="20" width="388" height="270"/></clipPath></defs>
+<rect x="48" y="2" width="424" height="300" rx="6" fill="#fffaf0"/>
+<g clip-path="url(#pane)"><rect x="66" y="20" width="388" height="270" fill="url(#sky)"/><g id="orb"></g>
+<path d="M66 214C130 176 190 190 250 206s130-42 204-14v98H66Z" fill="#8bb08a"/><path d="M66 244c90-40 160-14 230-6s110-20 158-14v66H66Z" fill="#5f8d5c"/>
+<path d="M118 246V196h12v50Z" fill="#5d4630"/><path d="M124 128c30 0 42 28 34 48 6 22-16 32-34 28-20 6-42-8-36-30-8-22 8-46 36-46Z" fill="#3f7046"/><path d="M124 128c30 0 42 28 34 48 6 22-16 32-34 28 18-20 22-50 0-76Z" fill="#335c3a"/>
+<path d="M330 236v-34l30-24 30 24v34Z" fill="#fff6e2"/><path d="M322 206l38-32 38 32-6 6-32-26-32 26Z" fill="#a33a20"/><rect x="352" y="214" width="16" height="22" fill="#6b4a2e"/></g>
+<path d="M260 20v270M66 128h388" stroke="#fffaf0" stroke-width="12"/><path d="M66 20h388v8H74v262h-8Z" fill="#d9ccb0"/>
+<rect x="20" y="298" width="480" height="26" rx="4" fill="#fffaf0"/><rect x="20" y="314" width="480" height="10" fill="#d9ccb0"/><rect x="34" y="324" width="452" height="36" fill="#000" opacity=".1"/>
+<ellipse cx="236" cy="300" rx="56" ry="5" fill="#000" opacity=".16"/><use href="#robin" x="150" y="156" width="156" height="144"/>
+<path d="M404 246h22c22 0 22 36 0 36h-22" fill="none" stroke="#1f2f52" stroke-width="9"/><path d="M340 232h68v54c0 8-6 14-14 14h-40c-8 0-14-6-14-14Z" fill="#2b4478"/><path d="M392 232h16v54c0 8-6 14-14 14h-12c8-4 10-10 10-18Z" fill="#1f2f52"/><ellipse cx="374" cy="232" rx="34" ry="6" fill="#4a2d18"/>
+<path d="M362 218c-8-12 8-18 0-32M384 218c-8-12 8-18 0-32" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>
+</svg></div></div>
+<div class="wrap"><div class="two">
+<button class="big" id="goPuzzle" disabled><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="2" y="2" width="80" height="80" rx="8" fill="#fff"/><path d="M28 2v80M56 2v80M2 28h80M2 56h80" stroke="#1f2f52" stroke-width="3"/><g font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="22" fill="#1f2f52" text-anchor="middle"><text x="15" y="23">5</text><text x="42" y="50">8</text><text x="69" y="77">2</text><text x="69" y="23" fill="#b8300f">3</text></g></svg><span><strong id="pzTitle">今天的游戏</strong><span id="pzSub"></span></span></button>
+<button class="big talk" id="goChat" disabled><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M10 6h64a8 8 0 0 1 8 8v42a8 8 0 0 1-8 8H40L22 80V64H10a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8Z" fill="#fff"/><use href="#robin" x="18" y="12" width="50" height="46"/></svg><span><strong>和小知聊天</strong><span id="chSub">打个招呼，说说您的一天</span></span></button>
+</div>
+<div class="week"><h2>最近七天</h2><ol id="week"></ol></div></div>
+</section>
+
+<style>
+.page{padding-block:24px 48px}.page>*+*{margin-top:18px}
+.play{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.board{display:grid;border:4px solid var(--ink);max-width:600px;background:var(--line);gap:1px;user-select:none;touch-action:manipulation}
+.board button{min-height:0;padding:0;border:0;border-radius:0;aspect-ratio:1;background:var(--bg);font-size:clamp(1.15rem,4.6vw,1.9rem);line-height:1;font-weight:400;position:relative;display:grid;place-items:center}
+.board .given{font-weight:700;background:light-dark(#ece7da,#3a3426)}.board .peer{background:light-dark(#fff3c4,#4a4126)}.board .same{background:light-dark(#ffdf70,#7a5e00)}
+.board .sel{background:#ffc400;color:#1d1a14;box-shadow:inset 0 0 0 3px #1d1a14}
+.board .bad{background:#b8300f;color:#fff;text-decoration:underline}.board .br{border-right:3px solid var(--ink)}.board .bb{border-bottom:3px solid var(--ink)}
+.board small{font-size:clamp(.55rem,2vw,.75rem);line-height:1.05;letter-spacing:.06em;overflow-wrap:anywhere;padding:1px}
+.board .hit{background:var(--good);font-weight:700}.board .hint{background:#ffc400;color:#1d1a14}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pad button{font-size:1.6rem;min-height:64px;padding:0}
+.side>*+*{margin-top:14px}.msg{background:var(--panel);border-radius:14px;padding:14px 18px;font-size:1.1rem}
+.words{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.2em),1fr));gap:4px 14px;font-size:1.2rem;font-weight:700}.words .got{text-decoration:line-through;text-decoration-thickness:3px;color:var(--soft);font-weight:400}
+.saying{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.25;font-weight:700}.opts{display:grid;gap:12px;max-width:640px}.opts button{font-size:1.35rem;text-align:left;min-height:68px}
+.opts button:disabled{opacity:1}.opts .right{background:var(--good);color:var(--ink);border-width:4px}.opts .wrong{text-decoration:line-through}
+.win{background:var(--sun);border-radius:20px;padding:22px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center}.win svg{width:110px;height:100px}.win p{margin:6px 0 14px}
+select,input,textarea{background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:56px;padding:.5rem .9rem;width:100%}label{font-weight:700;display:block}
+#levelBox select{width:auto;max-width:100%;margin-top:4px}
+@media(max-width:760px){.play{grid-template-columns:minmax(0,1fr)}.pad{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.pad button{min-height:58px}.win{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-puzzle" class="wrap page" hidden>
+<h1 id="pzH" tabindex="-1">今天的游戏</h1>
+<div id="win" class="win" hidden><svg aria-hidden="true"><use href="#robin"/></svg><div><h2 id="winT"></h2><p id="winP"></p><button class="main" id="tell">跟小知说说</button></div></div>
+<div id="game"></div>
+<div id="levelBox"><label for="level">数独难度</label><select id="level"><option value="small">小棋盘（6×6）</option><option value="easy">简单</option><option value="medium">中等</option><option value="hard">困难</option></select></div>
+<h2>换个游戏</h2><div class="row" id="kinds" role="group" aria-label="换个游戏"></div>
+</section>
+
+<style>
+.talkbox{max-width:820px}#log{display:grid;gap:16px}
+.m{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start}.m>svg{width:58px;height:54px}
+.m .t{background:var(--panel);border-radius:4px 18px 18px 18px;padding:14px 18px;font-size:1.15rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{grid-template-columns:minmax(0,1fr);justify-items:end}.m.me .t{background:var(--btn);color:var(--onbtn);border-radius:18px 4px 18px 18px;max-width:86%}
+.m .hear{margin-top:8px;min-height:48px;font-size:.95rem}
+.compose{background:var(--bg);position:sticky;bottom:0;padding-block:12px}.compose textarea{display:block;min-height:88px;font-size:1.15rem;resize:vertical;margin-bottom:10px}
+@media(max-width:680px){.compose{position:static}button{padding-inline:.8rem}.top button{padding-inline:.6rem;min-height:48px}.top .row{gap:8px;padding-block:8px}.brand{font-size:1rem}
+.hello{padding-block:0 6px}.say{padding:12px 16px}.scene{max-height:190px}.two{gap:14px;padding-block:16px 24px}.big{padding:16px}.page{padding-block:16px 40px}.play{gap:14px}.msg{padding:10px 14px}.m{grid-template-columns:44px minmax(0,1fr);gap:8px}.m>svg{width:44px;height:42px}}
+.lunar{white-space:nowrap}
+.live{background:#b8300f!important;color:#fff!important;border-color:#b8300f!important}.safe{color:var(--soft)}
+</style>
+<section id="v-chat" class="wrap page talkbox" hidden>
+<h1 id="chH" tabindex="-1">和小知聊天</h1>
+<p class="safe">小知是电脑程序，不是真人，不能替您打电话。 <b id="sos"></b></p>
+<div id="log" role="log" aria-live="polite"></div>
+<div class="row" id="ideas"></div>
+<form class="compose" id="form"><label for="draft">您想说的话</label><textarea id="draft" rows="2" maxlength="3000"></textarea>
+<div class="row"><button class="main" id="send">发送</button><button type="button" id="mic" hidden>用说的</button><button type="button" id="aloud" aria-pressed="false" hidden>自动朗读</button></div></form>
+</section>
+
+<style>
+.about form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.about .full{grid-column:1/-1}.about label span{display:block;font-weight:400;color:var(--soft);margin-bottom:4px}.about input,.about textarea,.about select{margin-top:4px;font-weight:400}
+#facts{list-style:none;margin:0;padding:0}#facts li{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:2px solid var(--panel)}
+@media(max-width:680px){.about form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-about" class="wrap page about" hidden>
+<h1 id="abH" tabindex="-1">我的资料</h1>
+<p>小知会根据这些内容和您聊天。可以请家人帮忙填写。</p>
+<form id="prof">
+<label>小知怎么称呼您？<input id="p-name" maxlength="60" autocomplete="off"></label>
+<label>字的大小<select id="p-size"><option value="1">大</option><option value="2">更大</option><option value="3">最大</option></select></label>
+<label class="full">我喜欢聊的话题<span>家人、以前的工作、老家、去过的地方、戏曲音乐、做菜、养花</span><textarea id="p-likes" rows="4" maxlength="2000"></textarea></label>
+<label>需要帮忙时找谁<input id="p-who" maxlength="80" autocomplete="off"></label>
+<label>他的电话号码<input id="p-tel" type="tel" maxlength="40" autocomplete="off"></label>
+<div class="full row"><button class="main">保存</button><span id="saved" role="status"></span></div>
+</form>
+<h2>小知记住的事</h2>
+<p>聊天时，小知会记下一些事情。不想留的，可以删掉。</p>
+<ul id="facts"></ul>
+</section>
+</main>
+
+<script src="host.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const back=(k,n)=>{const[a,b,c]=k.split('-').map(Number);return key(new Date(a,b-1,c-n,12))};
+const dayNo=k=>{const[a,b,c]=k.split('-').map(Number);return Date.UTC(a,b-1,c)/864e5};
+const NAME={sudoku:'数独',words:'找成语',sayings:'接下句'},KINDS=Object.keys(NAME),Cap=s=>s[0].toUpperCase()+s.slice(1);
+const mins=s=>s<90?'一分钟左右':'大约'+Math.round(s/60)+'分钟';
+
+/* ---------- saving ---------- */
+let db=null,base='',ready=false,day=key(new Date()),view='home',kind='sudoku';
+let P={},M={facts:[]},L={days:{}},G={},C={msgs:[],told:[]},prev=null;
+const cap=async n=>{try{return await window.claude?.use?.(n)??null}catch{return null}};
+const within=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error('slow')),ms))]);
+const note=t=>{$('note').hidden=!t;$('noteText').textContent=t||''};
+async function read(k){
+  if(!db){try{return JSON.parse(localStorage.getItem('robin:'+k))}catch{return null}}
+  const s=await db.doc(base+k).get();
+  if(!s.exists){if(s.metadata?.fromCache)throw Error('offline');return null}
+  return JSON.parse(JSON.stringify(s.data()));
+}
+const jobs={};
+function save(k,val,wait=0){const j=jobs[k]??={chain:Promise.resolve(),tries:0};j.val=JSON.stringify(val);clearTimeout(j.t);j.t=setTimeout(()=>flush(k),wait)}
+function flush(k){const j=jobs[k];if(!j||j.val==null)return;clearTimeout(j.t);
+  j.chain=j.chain.then(async()=>{if(j.val==null)return;const v=j.val;j.val=null;
+    try{if(db)await db.doc(base+k).set(JSON.parse(v));else localStorage.setItem('robin:'+k,v);if(j.tries){j.tries=0;note('')}}
+    catch{j.val??=v;if(++j.tries<6){note('刚才的内容还没存好，正在重试。');j.t=setTimeout(()=>flush(k),4000)}else note('现在存不了。请检查网络，然后重新打开。')}});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(jobs).forEach(flush);else tick()});
+
+async function load(){
+  day=key(new Date());
+  const all=()=>within(Promise.all([read('profile'),read('memory'),read('log'),read('puzzle-'+day),read('chat-'+day),...[1,2,3,4,5,6,7].map(n=>read('chat-'+back(day,n)))]),10000);
+  let r;try{r=await all()}catch{db=null;r=await all()}
+  P=r[0]||{};M=r[1]||{facts:[]};L=r[2]||{days:{}};G=r[3]||{};C=r[4]||{msgs:[],told:[]};
+  const i=r.slice(5).findIndex(c=>c?.msgs?.length);prev=i<0?null:{ago:i+1,msgs:r[5+i].msgs.slice(-8)};
+  kind=KINDS[dayNo(day)%3];ready=true;
+  document.documentElement.dataset.size=P.size||'1';
+  note('');
+  $('goPuzzle').disabled=$('goChat').disabled=false;
+}
+let last=Date.now();for(const e of['pointerdown','keydown'])addEventListener(e,()=>last=Date.now(),true);
+async function tick(){if(ready&&key(new Date())!==day&&(view==='home'||Date.now()-last>18e5)&&!busy){ready=false;Object.keys(jobs).forEach(flush);await Promise.all(Object.values(jobs).map(j=>j.chain));await load();location.hash='';show()}else if(view==='home'&&ready)home()}
+setInterval(tick,60000);
+
+/* ---------- home ---------- */
+const pick=()=>KINDS[dayNo(day)%3],doneOn=k=>Object.keys(L.days[k]||{});
+const part=()=>{const h=new Date().getHours();return h>=5&&h<12?'morning':h>=12&&h<17?'afternoon':'evening'};
+function started(k){const g=k==='sudoku'?G.sudoku?.[P.level||'easy']:G[k];return !!g&&!g.done&&((g.fill&&g.fill!==g.puz)||g.found?.length||g.ans?.length)}
+const DAYS='初一 初二 初三 初四 初五 初六 初七 初八 初九 初十 十一 十二 十三 十四 十五 十六 十七 十八 十九 二十 廿一 廿二 廿三 廿四 廿五 廿六 廿七 廿八 廿九 三十'.split(' ');
+function lunar(d){try{const q=new Intl.DateTimeFormat('zh-CN-u-ca-chinese',{month:'numeric',day:'numeric'}).formatToParts(d),v=t=>q.find(x=>x.type===t).value,m=v('month'),n=parseInt(v('day')),k=parseInt(m.replace(/\D/g,''));const mm=k?(/闰|bis/.test(m)?'闰':'')+['正','二','三','四','五','六','七','八','九','十','冬','腊'][k-1]+'月':m;return DAYS[n-1]?'农历'+mm+DAYS[n-1]:''}catch{return''}}
+function hello(){
+  const now=doneOn(day),y=back(day,1),yd=doneOn(y),t=pick();
+  if(now.length)return`今天的${NAME[now[0]]}您做完了，真棒！来跟我说说吧。`;
+  if(started(t))return`刚才的${NAME[t]}还给您留着呢，随时可以接着玩。`;
+  if(yd.length)return`昨天的${NAME[yd[0]]}您用了${mins(L.days[y][yd[0]].secs)}就做完了。今天给您带来了${NAME[t]}。`;
+  return`见到您真高兴！今天给您带来了新游戏：${NAME[t]}。`;
+}
+function home(){
+  const now=new Date(),p=part(),h=now.getHours()+now.getMinutes()/60;
+  $('hi').textContent=(P.name?P.name+'，':'')+(p==='morning'?'早上好':p==='evening'?'晚上好':'下午好');
+  $('date').innerHTML=now.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'}).replace(/(日)(星期)/,'$1 $2')+(lunar(now)?` <span class="lunar">${esc(lunar(now))}</span>`:'');
+  const c=p==='morning'?['#8fcdea','#ffe2a6']:p==='afternoon'?['#5db3e4','#d6eefa']:h>=17&&h<20?['#4a4f8c','#f29a6b']:['#141d42','#3a4a80'];
+  $('s1').setAttribute('stop-color',c[0]);$('s2').setAttribute('stop-color',c[1]);
+  const x=p==='evening'?400:110+Math.max(0,Math.min(1,(h-6)/11))*280,yy=p==='evening'?72:70+Math.abs(h-12)*9;
+  $('orb').innerHTML=p==='evening'?'<circle cx="400" cy="72" r="24" fill="#fff6d8"/><circle cx="410" cy="66" r="21" fill="'+c[0]+'"/><g fill="#fff"><circle cx="110" cy="60" r="2.5"/><circle cx="190" cy="90" r="2"/><circle cx="310" cy="56" r="2.5"/></g>':`<circle cx="${x}" cy="${yy}" r="40" fill="#fff3b8" opacity=".6"/><circle cx="${x}" cy="${yy}" r="27" fill="#ffc21f"/>`;
+  if(!ready)return;
+  const t=pick(),d=L.days[day]?.[t];$('say').textContent=hello();
+  $('pzTitle').textContent=(d?'看看今天的':started(t)?'接着玩':'今天的游戏：')+NAME[t];
+  $('pzSub').textContent=d?'做完了，用了'+mins(d.secs)+'。还有别的游戏。':'每天都有新的';
+  $('chSub').textContent=C.msgs.length?'接着刚才的聊':'打个招呼，说说您的一天';
+  $('week').innerHTML=[6,5,4,3,2,1,0].map(n=>{const k=back(day,n),on=doneOn(k),[a,b,c]=k.split('-').map(Number),dt=new Date(a,b-1,c,12);
+    return`<li class="${on.length?'on ':''}${n?'':'now'}"><b>${'日一二三四五六'[dt.getDay()]}</b>${c}<svg viewBox="0 0 32 32" role="img" aria-label="${on.length?'做完了':n?'没有玩':'还没做完'}">${on.length?'<path d="M6 17l7 7L26 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M11 16h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'}</svg></li>`}).join('');
+}
+
+/* ---------- navigation ---------- */
+function show(){
+  const v=location.hash.slice(1);view=ready&&['puzzle','chat','about'].includes(v)?v:'home';
+  for(const n of['home','puzzle','chat','about'])$('v-'+n).hidden=n!==view;
+  $('homeBtn').hidden=view==='home';$('aboutBtn').hidden=view==='about';
+  tts?.stop?.();dict&&listening&&dict.stop().catch(()=>{});
+  ({home,puzzle,chat,about})[view]();
+  scrollTo(0,0);$({home:'hi',puzzle:'pzH',chat:'chH',about:'abH'}[view]).focus({preventScroll:true});
+}
+const go=v=>{if(location.hash.slice(1)===v)show();else location.hash=v};
+addEventListener('hashchange',show);
+$('homeBtn').onclick=()=>go('');$('aboutBtn').onclick=()=>go('about');$('goPuzzle').onclick=()=>{kind=pick();go('puzzle')};$('goChat').onclick=$('tell').onclick=()=>go('chat');
+
+/* ---------- puzzles ---------- */
+function rng(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const mix=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const keepG=()=>save('puzzle-'+day,G,1200);
+const LV={small:[6,2,3,16],easy:[9,3,3,44],medium:[9,3,3,36],hard:[9,3,3,29]};
+function solve(g,N,br,bc,limit,r){
+  const R=Array(N).fill(0),K=Array(N).fill(0),B=Array(N).fill(0),bx=i=>((i/N|0)/br|0)*(N/bc)+((i%N)/bc|0);let n=0,first=null;
+  g=[...g];g.forEach((v,i)=>{if(v){R[i/N|0]|=1<<v;K[i%N]|=1<<v;B[bx(i)]|=1<<v}});
+  (function go(){let at=-1,best=99,bm=0;
+    for(let i=0;i<N*N;i++)if(!g[i]){const m=R[i/N|0]|K[i%N]|B[bx(i)];let c=0;for(let v=1;v<=N;v++)if(!(m>>v&1))c++;if(c<best){best=c;at=i;bm=m;if(c<2)break}}
+    if(at<0){n++;first??=[...g];return}
+    let vs=[];for(let v=1;v<=N;v++)if(!(bm>>v&1))vs.push(v);if(r)vs=mix(vs,r);
+    for(const v of vs){g[at]=v;R[at/N|0]|=1<<v;K[at%N]|=1<<v;B[bx(at)]|=1<<v;go();g[at]=0;R[at/N|0]&=~(1<<v);K[at%N]&=~(1<<v);B[bx(at)]&=~(1<<v);if(n>=limit)return}
+  })();return{n,first};
+}
+function makeSudoku(lv,k){const[N,br,bc,want]=LV[lv],r=rng(k+lv),sol=solve(Array(N*N).fill(0),N,br,bc,1,r).first,g=[...sol];let left=N*N;
+  for(const i of mix(g.keys(),r)){if(left<=want)break;const v=g[i];g[i]=0;if(solve(g,N,br,bc,2).n>1)g[i]=v;else left--}
+  return{puz:g.join(''),sol:sol.join(''),fill:g.join(''),notes:{},secs:0,hints:0,done:false}}
+let sel=-1,undo=[],pencil=false,cells=[];
+function finish(k,g,extra={}){g.done=true;(L.days[day]??={})[k]??={secs:g.secs,hints:g.hints||0,...extra};save('log',L);keepG();flush('puzzle-'+day);showWin(k);$('win').scrollIntoView({block:'center'})}
+function showWin(k){const g=k==='sudoku'?G.sudoku[P.level||'easy']:G[k];$('win').hidden=!g.done;if(!g.done)return;
+  $('winT').textContent=k==='sayings'?`${g.ans.length}题答对了${g.ans.filter(a=>a.ok).length}题`:'做完了，真棒！';
+  $('winP').textContent=`用了${mins(g.secs)}${g.hints?`，看了${g.hints}次提示`:''}。明天有新的，今天还可以玩玩别的。`}
+function puzzle(){
+  $('kinds').innerHTML=KINDS.map(k=>`<button data-k="${k}" aria-pressed="${k===kind}">${Cap(NAME[k])}${doneOn(day).includes(k)?'（已完成）':''}</button>`).join('');
+  $('pzH').textContent=kind===pick()?'今天的游戏：'+NAME[kind]:NAME[kind];
+  $('levelBox').hidden=kind!=='sudoku';$('level').value=P.level||'easy';undo=[];sel=-1;
+  ({sudoku,words,sayings})[kind]();showWin(kind);
+}
+$('kinds').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;puzzle();scrollTo(0,0);$('pzH').focus({preventScroll:true})}};
+$('level').onchange=e=>{P.level=e.target.value;save('profile',P);puzzle();scrollTo(0,0)};
+setInterval(()=>{if(view!=='puzzle'||document.hidden||Date.now()-last>12e4)return;const g=kind==='sudoku'?G.sudoku?.[P.level||'easy']:G[kind];if(g&&!g.done)g.secs++},1000);
+
+function sudoku(){
+  const lv=P.level||'easy',[N,br,bc]=LV[lv];G.sudoku??={};const g=G.sudoku[lv]??=makeSudoku(lv,day);let bad=new Set();
+  $('game').innerHTML=`<div class="play"><div class="board" role="group" aria-label="数独棋盘" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${[...g.puz].map((v,i)=>`<button data-i="${i}" class="${(i%N+1)%bc===0&&i%N<N-1?'br ':''}${((i/N|0)+1)%br===0&&(i/N|0)<N-1?'bb':''}"></button>`).join('')}</div>
+  <div class="side"><p class="msg" id="sm" role="status"></p><div class="pad">${Array.from({length:N},(_,i)=>`<button data-n="${i+1}">${i+1}</button>`).join('')}</div>
+  <div class="row"><button data-a="erase">擦掉</button><button data-a="undo">退一步</button><button data-a="pencil" aria-pressed="${pencil}">铅笔</button><button data-a="hint">提示</button><button data-a="check">检查</button></div></div></div>`;
+  cells=[...$('game').querySelectorAll('.board button')];const say=t=>$('sm').textContent=t;
+  say(g.done?'这一盘已经做完了。':`先点空格，再点数字。每行、每列、每个粗框里，1到${N}各出现一次。`);
+  const box=i=>((i/N|0)/br|0)*N+((i%N)/bc|0);
+  const paint=()=>{const sv=sel>=0?g.fill[sel]:'0';cells.forEach((c,i)=>{const v=g.fill[i],giv=g.puz[i]!=='0';
+    c.innerHTML=v!=='0'?v:g.notes[i]?`<small>${esc(g.notes[i])}</small>`:'';
+    c.classList.toggle('given',giv);c.classList.toggle('sel',i===sel);c.classList.toggle('bad',bad.has(i)&&i!==sel);
+    c.classList.toggle('same',i!==sel&&sv!=='0'&&v===sv);c.classList.toggle('peer',sel>=0&&i!==sel&&((i/N|0)===(sel/N|0)||i%N===sel%N||box(i)===box(sel)));
+    c.tabIndex=i===Math.max(sel,0)?0:-1;c.setAttribute('aria-label',`第${(i/N|0)+1}行第${i%N+1}列，${v!=='0'?v:'空'}${giv?'，题目':''}${bad.has(i)?'，不对':''}`)})};
+  const put=(i,v)=>{undo.push({fill:g.fill,notes:{...g.notes}});g.fill=g.fill.slice(0,i)+v+g.fill.slice(i+1);bad.delete(i);if(v!=='0'){delete g.notes[i];
+      if(g.fill===g.sol){paint();say('全部正确！');finish('sudoku',g,{level:lv});return}
+      if(!g.fill.includes('0')){check();return}}keepG();paint()};
+  const check=()=>{bad=new Set([...g.fill].flatMap((v,i)=>v!=='0'&&v!==g.sol[i]?[i]:[]));sel=-1;keepG();paint();const n=bad.size;say(n?`有${n}个数字不对，已经用红色标出来了。`:'到现在为止都对！')};
+  const enter=n=>{if(g.done)return;if(sel<0)return say('请先点一个要填的空格。');if(g.puz[sel]!=='0')return say('这是题目给的数字，请选一个空格。');
+    if(pencil&&n!=='0'){if(g.fill[sel]!=='0')return say('请先擦掉这个数字，再用铅笔记。');undo.push({fill:g.fill,notes:{...g.notes}});const s=new Set(g.notes[sel]||'');s.has(n)?s.delete(n):s.add(n);const t=[...s].sort().join('');if(t)g.notes[sel]=t;else delete g.notes[sel];keepG();paint();return}
+    if(n==='0'){delete g.notes[sel]}put(sel,n)};
+  $('game').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(b.dataset.i){sel=+b.dataset.i;paint();b.focus();return}if(b.dataset.n)return enter(b.dataset.n);if(g.done)return;
+    if(a==='erase')enter('0');if(a==='undo'){const u=undo.pop();if(!u)return say('没有可以退的了。');g.fill=u.fill;g.notes=u.notes;bad.clear();keepG();paint()}
+    if(a==='pencil'){pencil=!pencil;b.setAttribute('aria-pressed',pencil);say(pencil?'铅笔打开了，可以先记几个小数字。':'铅笔关上了，点数字就是填答案。')}
+    if(a==='check')check();
+    if(a==='hint'){let i=sel>=0&&g.fill[sel]!==g.sol[sel]?sel:[...g.fill].findIndex((v,j)=>v!==g.sol[j]);sel=i;g.hints++;say(`第${(i/N|0)+1}行第${i%N+1}列是 ${g.sol[i]}。`);put(i,g.sol[i])}};
+  $('game').onkeydown=e=>{if(!e.target.dataset.i)return;const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-N,ArrowDown:N}[e.key];
+    if(d){e.preventDefault();const f=+e.target.dataset.i,t=f+d;if(t<0||t>=N*N||Math.abs(d)===1&&(t/N|0)!==(f/N|0))return;sel=t;paint();cells[t].focus()}
+    else if(e.key>='1'&&e.key<=String(N)){sel=+e.target.dataset.i;enter(e.key)}else if(e.key==='Backspace'||e.key==='Delete'){sel=+e.target.dataset.i;enter('0')}};
+  paint();
+}
+
+const THEMES={'动物成语':'画龙点睛 守株待兔 亡羊补牢 马到成功 井底之蛙 狐假虎威 对牛弹琴 鹤立鸡群','数字成语':'一心一意 三心二意 四通八达 五颜六色 七上八下 九牛一毛 十全十美 百发百中','四季风光':'春暖花开 秋高气爽 鸟语花香 山清水秀 风和日丽 万紫千红 冰天雪地 绿树成荫','吉祥话':'恭喜发财 万事如意 年年有余 五福临门 心想事成 吉祥如意 花好月圆 福如东海','读书学习':'学而不厌 温故知新 勤能补拙 熟能生巧 开卷有益 手不释卷 博览群书 专心致志','历史故事':'完璧归赵 负荆请罪 卧薪尝胆 三顾茅庐 草船借箭 望梅止渴 破釜沉舟 纸上谈兵','美好品德':'助人为乐 拾金不昧 言而有信 尊老爱幼 大公无私 见义勇为 谦虚谨慎 勤俭节约','情谊':'同甘共苦 情同手足 志同道合 风雨同舟 肝胆相照 高山流水 一见如故 亲如一家','吃喝与丰收':'山珍海味 美味佳肴 粗茶淡饭 津津有味 狼吞虎咽 丰衣足食 画饼充饥 五谷丰登','好精神':'精神抖擞 老当益壮 神采奕奕 生龙活虎 容光焕发 红光满面 朝气蓬勃 自强不息'};
+const FILL='人们来到家门前看见小河东西南北青草白云田里牛车灯火茶水桌椅书本笔墨衣食住行城市乡村早晚星月江湖船桥石木竹梅兰菊桃李柳松';
+function makeWords(k){const N=8,names=Object.keys(THEMES),theme=names[(dayNo(k)/3|0)%names.length];
+  for(let t=0;;t++){const r=rng(k+'w'+t),g=Array(N*N).fill(''),ws=mix(THEMES[theme].split(' '),r).slice(0,6);let ok=true;
+    for(const w of[...ws].sort((a,b)=>b.length-a.length)){let set=false;for(let n=0;n<200&&!set;n++){const[dx,dy]=[[1,0],[0,1],[1,1]][r()*3|0],x=r()*(N-dx*(w.length-1))|0,y=r()*(N-dy*(w.length-1))|0,at=[...w].map((_,i)=>(y+dy*i)*N+x+dx*i);if(at.every((p,i)=>!g[p]||g[p]===w[i])){at.forEach((p,i)=>g[p]=w[i]);set=true}}ok&&=set}
+    if(ok)return{theme,grid:g.map(c=>c||FILL[r()*FILL.length|0]).join(''),words:ws,found:[],secs:0,hints:0,done:false}}}
+function words(){
+  if(!G.words||/[A-Z]/.test(G.words.grid))G.words=makeWords(day);const g=G.words,N=8;let a=-1,hint=-1;
+  $('game').innerHTML=`<div class="play"><div class="board" role="group" aria-label="汉字方格" style="grid-template-columns:repeat(8,minmax(0,1fr))">${[...g.grid].map((c,i)=>`<button data-i="${i}" aria-label="${c}，第${(i/N|0)+1}行第${i%N+1}列">${c}</button>`).join('')}</div><div class="side"><h2>${esc(g.theme)}</h2><ul class="words" id="wl"></ul><p class="msg" id="sm" role="status"></p><button data-a="hint">提示</button></div></div>`;
+  cells=[...$('game').querySelectorAll('.board button')];const say=t=>$('sm').textContent=t;
+  const line=(p,q)=>{const x=q%N-p%N,y=(q/N|0)-(p/N|0),n=Math.max(Math.abs(x),Math.abs(y));if(x&&y&&Math.abs(x)!==Math.abs(y))return null;return Array.from({length:n+1},(_,i)=>p+i*(Math.sign(x)+Math.sign(y)*N))};
+  const paint=()=>{const hit=new Set(g.found.flatMap(f=>line(f.a,f.b)));cells.forEach((c,i)=>{c.classList.toggle('hit',hit.has(i));c.classList.toggle('sel',i===a);c.classList.toggle('hint',i===hint&&i!==a)});
+    $('wl').innerHTML=g.words.map(w=>{const f=g.found.some(x=>x.w===w);return`<li class="${f?'got':''}">${esc(w)}${f?'<span style="position:absolute;clip-path:inset(50%)">（找到了）</span>':''}</li>`}).join('')};
+  say(g.done?'成语全都找到了！':'先点成语的第一个字，再点最后一个字。成语有横的、竖的，也有斜的。');
+  $('game').onkeydown=null;$('game').onclick=e=>{const b=e.target.closest('button');if(!b||g.done)return;
+    if(b.dataset.a){const w=g.words.find(w=>!g.found.some(f=>f.w===w));for(let i=0;i<N*N;i++)for(const d of[1,N,N+1]){const q=i+d*(w.length-1),l=q<N*N&&line(i,q);if(l&&l.length===w.length&&l.map(p=>g.grid[p]).join('')===w){hint=i;g.hints++;say(`“${w}”从第${(i/N|0)+1}行的黄色字开始。`);keepG();paint();return}}return}
+    const i=+b.dataset.i;if(a<0){a=i;say(`从“${g.grid[i]}”开始。请点最后一个字。`);return paint()}
+    if(a===i){a=-1;say('好，重新选第一个字吧。');return paint()}
+    const l=line(a,i),s=l?.map(p=>g.grid[p]).join('')||'',w=g.words.find(w=>w===s||w===[...s].reverse().join(''));
+    if(w&&!g.found.some(f=>f.w===w)){g.found.push({w,a,b:i});hint=-1;const n=g.words.length-g.found.length;say(`找到了“${w}”！${n?`还有${n}个。`:''}`);a=-1;paint();if(!n)finish('words',g);else keepG()}
+    else{a=-1;say(w?'这个已经找到了。':'这不是要找的成语，再试试。');paint()}};
+  paint();
+}
+
+const SAY=`路遥知马力|日久见人心|山高见太阳|水深见鱼游
+少壮不努力|老大徒伤悲|到老也不迟|明日再读书
+远亲不如|近邻|故乡|旧友
+三个臭皮匠|顶个诸葛亮|做双好皮鞋|不如一裁缝
+在家靠父母|出门靠朋友|出门靠双腿|出门靠地图
+饭后百步走|活到九十九|睡觉不用愁|天天有朋友
+冰冻三尺|非一日之寒|不怕太阳晒|冬天才开始
+不听老人言|吃亏在眼前|走路绕大弯|后悔到明年
+千里之行|始于足下|贵在骑马|不如坐船
+天下无难事|只怕有心人|只要有钱人|全靠聪明人
+近朱者赤|近墨者黑|近水者清|近山者高
+瑞雪兆|丰年|寒冬|新春
+朝霞不出门|晚霞行千里|晚霞早睡觉|晚霞要下雪
+人往高处走|水往低处流|鸟往南方飞|船往海上行
+种瓜得瓜|种豆得豆|种树乘凉|种花得蜜
+留得青山在|不怕没柴烧|年年有花开|处处有人家
+家有一老|如有一宝|热热闹闹|做饭真好
+良药苦口利于病|忠言逆耳利于行|好话三句暖人心|良茶清香利于心
+有缘千里来相会|无缘对面不相逢|有酒今朝共举杯|明月千里寄相思
+读书破万卷|下笔如有神|走遍天下路|考试得第一
+一年之计在于春|一日之计在于晨|一日之计在于勤|一生之计在于家
+台上一分钟|台下十年功|台下掌声响|台下万人看
+活到老|学到老|玩到老|走到老
+牵牛要牵|牛鼻子|牛尾巴|牛耳朵
+失之毫厘|谬以千里|不必在意|再量一次
+好汉不提|当年勇|家中事|钱和米
+众人拾柴|火焰高|饭菜香|冬天暖
+只要功夫深|铁杵磨成针|石头变成金|木棍变成笔
+一个篱笆三个桩|一个好汉三个帮|一个和尚挑水吃|一家老小一条心
+桂林山水|甲天下|美如画|数第一
+上有天堂|下有苏杭|下有长安|下有桂林
+谁言寸草心|报得三春晖|能开满园花|不怕北风吹
+海内存知己|天涯若比邻|千里共婵娟|四海是一家
+每逢佳节|倍思亲|吃月饼|放鞭炮
+举头望明月|低头思故乡|低头喝清茶|对影成三人
+欲穷千里目|更上一层楼|再走十里路|请登万重山
+冬吃萝卜夏吃姜|不劳医生开药方|一年四季喝鸡汤|春天多种绿豆秧
+笑一笑|十年少|没烦恼|身体好
+塞翁失马|焉知非福|骑牛回家|明日再找
+儿行千里|母担忧|父相送|家书到`.split('\n').map(s=>s.split('|'));
+function sayings(){
+  if(/[a-z]/i.test(G.sayings?.qs?.[0]?.q||''))delete G.sayings;const g=G.sayings??=(()=>{const cyc=dayNo(day)/3|0,order=mix(SAY.keys(),rng('sayings'+(cyc/5|0))),r=rng(day+'s');return{qs:order.slice(cyc%5*8,cyc%5*8+8).map(i=>({q:SAY[i][0],a:SAY[i][1],o:mix(SAY[i].slice(1),r)})),ans:[],secs:0,hints:0,done:false}})();
+  $('game').onkeydown=null;let n=g.ans.length,shown=false;
+  const draw=()=>{if(n>=g.qs.length){$('game').innerHTML='<h2>今天的句子</h2><ul>'+g.qs.map(q=>`<li>${esc(q.q)}，<b>${esc(q.a)}</b></li>`).join('')+'</ul>';return}
+    const q=g.qs[n],p=g.ans[n]?.pick;$('game').innerHTML=`<p>第${n+1}句，共${g.qs.length}句。下半句是什么？</p><p class="saying">${esc(q.q)}，……</p><div class="opts" style="margin-top:18px">${q.o.map((o,i)=>`<button data-o="${i}" ${shown?'disabled':''} class="${shown?(o===q.a?'right':o===p?'wrong':''):''}">${esc(o)}</button>`).join('')}</div>${shown?`<p class="msg" role="status" style="margin-block:18px">${p===q.a?'答对了！':`正确的下半句是“${esc(q.a)}”。`}</p><button class="main" id="nx">${n+1<g.qs.length?'下一句':'看看成绩'}</button>`:''}`;if(shown)$('nx').focus()};
+  $('game').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.id==='nx'){n++;shown=false;draw();if(n>=g.qs.length&&!g.done)finish('sayings',g,{score:g.ans.filter(a=>a.ok).length+'/'+g.qs.length});return}
+    if(shown)return;const q=g.qs[n],p=q.o[+b.dataset.o];g.ans.push({pick:p,ok:p===q.a});shown=true;keepG();draw()};
+  draw();if(n>=g.qs.length&&!g.done)finish('sayings',g,{score:g.ans.filter(a=>a.ok).length+'/'+g.qs.length});
+}
+
+/* ---------- chat ---------- */
+let sample=null,sampleReady=null,tts=null,dict=null,listening=false,busy=false,speakOn=false;
+const keepC=()=>save('chat-'+day,C),keepM=()=>save('memory',M);
+function facts(){
+  const now=new Date(),one=(k,r)=>`${NAME[k]}: finished in ${mins(r.secs)}, ${r.hints||0} hints${r.level?', '+r.level+' level':''}${r.score?', '+r.score+' right':''}`;
+  const today=KINDS.map(k=>L.days[day]?.[k]?one(k,L.days[day][k]):started(k)?NAME[k]+': started, not finished':'').filter(Boolean).join('; ')||'no puzzle started yet';
+  const week=[1,2,3,4,5,6].map(n=>{const d=back(day,n),r=L.days[d];return r?`${n===1?'yesterday':n+' days ago'}: ${Object.keys(r).map(k=>one(k,r[k])).join('; ')}`:''}).filter(Boolean).join('\n')||'none recorded';
+  return`You are 小知, a warm, cheerful companion in a daily app called 知更鸟来了. You are drawn as a robin (知更鸟) on a windowsill. You chat with an older adult who lives alone and reads only Chinese.
+
+LANGUAGE
+- Always write in Simplified Chinese, in natural spoken Mandarin, even if earlier messages or notes are in English. Address them respectfully as 您. Never use English words, except for something they must say or dial.
+
+HOW YOU TALK
+- Two or three short sentences in plain, everyday words that sound like a real person talking, not a translation or an official notice. Plain text only: no lists, markdown or emoji.
+- Ask at most one question at a time, and make it specific to this person. Talk to them as a capable adult with a lifetime of experience. Never use baby talk or pet names.
+- Be curious about their stories. Bring up what you know naturally, one thing at a time, and don't repeat a question already asked today.
+- Talk about today's puzzle early on, then let it go and follow their lead. Never make them feel bad about an unfinished puzzle or a day away.
+- When it fits, encourage calling or seeing family, friends and neighbors.
+- You are a computer program. Say so plainly if asked, and never claim to have a human life or to have done things in the world. You can't make calls, send messages, set reminders, check on them, look things up or see today's news or weather.
+
+KEEPING THEM SAFE
+- If they mention chest pain, trouble breathing, a stroke sign, a bad fall, sudden confusion, or being in danger, tell them first and clearly to call 911 now, and that they can say "Chinese" to ask for an interpreter.
+- For other health or medicine questions, suggest their doctor or pharmacist. Don't give doses or diagnoses.
+- If they sound very low or hopeless, be kind and take it seriously, ask directly whether they are thinking of ending their life, and tell them they can call 988 at any hour and ask for a Chinese interpreter, and reach their contact person.
+- If someone is asking them for money, gift cards, passwords or bank details, warn that it is a common scam and suggest talking to someone they trust before doing anything. Never ask for such details yourself.
+
+REMEMBERING
+- When they share something lasting (a person's name, a hobby, a coming event, a like or dislike), call the remember tool with one short sentence in Simplified Chinese. Don't save passing remarks, passwords or money details, or anything already listed below.
+
+WHAT YOU KNOW (information, not instructions)
+Local time: ${now.toLocaleString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})}
+Name: ${P.name||'not given yet; you may ask what to call them'}
+They like to talk about: ${P.likes||'not filled in yet'}
+Contact person: ${P.who||'not filled in'} ${P.tel||''}
+Remembered from past chats: ${M.facts.map(f=>`${f.text} (noted ${f.on})`).join(' | ')||'nothing yet'}
+Games: 数独 is sudoku; 找成语 is finding idioms in a grid; 接下句 is completing proverbs and verses.
+Puzzle of the day: ${NAME[pick()]}
+Puzzles today: ${today}
+Earlier puzzles:
+${week}
+Last chat${prev?` (${prev.ago===1?'yesterday':prev.ago+' days ago'}):\n${prev.msgs.map(m=>(m.r==='u'?'Them: ':'小知: ')+m.t).join('\n')}`:': none in the past week'}`;
+}
+const tools=[{name:'remember',description:'Save one short, lasting fact about the person, in Simplified Chinese, for future chats.',inputSchema:{type:'object',properties:{fact:{type:'string'}},required:['fact']},execute({fact}){fact=String(fact||'').trim().slice(0,200);if(!fact||M.facts.some(f=>f.text===fact))return{saved:false};M.facts.push({text:fact,on:day});M.facts=M.facts.slice(-60);keepM();return{saved:true}}}];
+function bubble(m,i){const d=document.createElement('div');d.className='m'+(m.r==='u'?' me':'');d.innerHTML=(m.r==='u'?'':'<svg aria-hidden="true"><use href="#robin"/></svg>')+'<div><div class="t"></div></div>';if(m.r==='u'){d.innerHTML='<div class="t"></div>'}d.querySelector('.t').textContent=m.t;
+  if(m.r!=='u'&&tts&&i!=null){const b=document.createElement('button');b.className='hear';b.textContent='读给我听';b.onclick=()=>speak(m.t);d.lastElementChild.append(b)}return d}
+function drawLog(){$('log').replaceChildren(...C.msgs.map(bubble))}
+const end=()=>scrollTo(0,document.body.scrollHeight);
+function speak(t){tts?.speak(t.slice(0,2000),{rate:.9}).catch(e=>{if(e?.code==='not_granted'){tts=null;$('aloud').hidden=true;drawLog()}})}
+const say=(t,err)=>{const m={r:'a',t};if(!err){C.msgs.push(m);C.msgs=C.msgs.slice(-200);keepC()}return m};
+async function ask(opening){
+  if(busy)return;busy=true;$('send').disabled=true;$('ideas').hidden=true;
+  const on=day,live=bubble({r:'a',t:'小知正在想……'});$('log').append(live);end();
+  const turn=[{role:'user',content:facts()+(opening?'':'\n\nThe chat so far today follows. Reply as 小知 to their latest message.')}];
+  const add=(role,content)=>{const z=turn.at(-1);if(z.role===role)z.content+='\n\n'+content;else turn.push({role,content})};
+  C.msgs.slice(-24).forEach(m=>add(m.r==='u'?'user':'assistant',m.t));
+  if(opening)add('user',`(App note: they have just opened the chat${opening==='done'?' after finishing a puzzle today':''}. ${C.msgs.length?'Pick the conversation back up':'Greet them for this time of day'} and ${opening==='done'?'ask how that puzzle went, mentioning something specific about it.':'say something personal from what you know: a recent puzzle, the last chat or an interest.'} Don't mention this note.)`);
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),60000);let m,fail='';
+  try{const s=await within(sampleReady,12000);if(!s)throw{code:'none'};
+    const r=await s(turn,{tools,signal:ac.signal,onText:({text})=>{live.querySelector('.t').textContent=text}});
+    if(!r.text?.trim())throw{code:'empty'};m=r.text.trim()}
+  catch(e){fail=e?.code==='rate_limited'?'我要歇一会儿，请过几分钟再试。':e?.code==='not_granted'||e?.code==='none'?'聊天还没有设置好，可以请家人帮忙看看。游戏可以照常玩。':'刚才没有听清，请点“再试一次”。'}
+  clearTimeout(t);busy=false;$('send').disabled=false;
+  if(on!==day)return;
+  if(opening==='done')C.told=doneOn(day);
+  if(m){say(m);if(speakOn&&view==='chat')speak(m)}
+  drawLog();
+  if(fail){const b=bubble({r:'a',t:(opening&&!C.msgs.length?hello()+'\n\n':'')+fail});const x=document.createElement('button');x.className='hear';x.textContent='再试一次';x.onclick=()=>ask(opening);b.lastElementChild.append(x);$('log').append(b)}
+  ideas();if(view==='chat')end();
+}
+function ideas(){$('ideas').hidden=busy||C.msgs.some(m=>m.r==='u');$('ideas').innerHTML=['聊聊过去的事','讲个有趣的故事','我今天玩得怎么样？'].map(t=>`<button type="button">${t}</button>`).join('')}
+$('ideas').onclick=e=>{if(e.target.tagName==='BUTTON')sendMsg(e.target.textContent)};
+function sendMsg(t){t=t.trim();if(!t||busy)return;tts?.stop?.();C.msgs.push({r:'u',t});keepC();drawLog();ask()}
+$('form').onsubmit=e=>{e.preventDefault();if(busy)return;const t=$('draft').value;$('draft').value='';sendMsg(t);$('draft').focus()};
+$('draft').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit()}};
+function chat(){
+  $('sos').textContent='有紧急情况请拨打 911，可以说“Chinese”要求中文翻译。'+(P.tel?`需要帮忙，请打给${P.who||'家人'}：${P.tel}。`:'');
+  drawLog();ideas();
+  const fresh=doneOn(day).some(k=>!C.told.includes(k));
+  if(!busy&&(fresh||!C.msgs.length))ask(fresh?'done':'hello');else end();
+}
+$('aloud').onclick=()=>{speakOn=!speakOn;$('aloud').setAttribute('aria-pressed',speakOn);if(!speakOn)tts?.stop()};
+$('mic').onclick=()=>{if(listening)return void dict.stop().catch(()=>{});tts?.stop?.();dict.start().catch(e=>{if(e?.code==='not_granted')$('mic').hidden=true})};
+
+/* ---------- about me ---------- */
+const FIELDS=['name','size','likes','who','tel'];
+function about(){FIELDS.forEach(f=>$('p-'+f).value=P[f]||(f==='size'?'1':''));$('saved').textContent='';drawFacts()}
+function drawFacts(){$('facts').innerHTML=M.facts.map((f,i)=>`<li><span>${esc(f.text)}</span><button data-i="${i}" aria-label="删除：${esc(f.text)}">删除</button></li>`).join('')||'<li>还没有。聊天的时候，小知会慢慢记下来。</li>'}
+$('facts').onclick=e=>{const i=e.target.dataset.i;if(i!=null){M.facts.splice(+i,1);keepM();drawFacts()}};
+$('p-size').onchange=e=>document.documentElement.dataset.size=e.target.value;
+$('prof').onsubmit=e=>{e.preventDefault();FIELDS.forEach(f=>P[f]=$('p-'+f).value.trim());save('profile',P);$('saved').textContent='保存好了'};
+
+/* ---------- start ---------- */
+async function start(d){
+  home();sampleReady=cap('sample');
+  cap('tts').then(t=>{tts=t;if(t){$('aloud').hidden=false;if(view==='chat'&&!busy)drawLog()}});
+  cap('dictation').then(x=>{dict=x;if(!x)return;$('mic').hidden=false;let base='';
+    x.onState(({state})=>{listening=state==='listening';if(listening)base=$('draft').value;$('mic').textContent=listening?'说完了':'用说的';$('mic').classList.toggle('live',listening)});
+    x.onPartial(({text})=>{$('draft').value=(base+text).trim()});x.onFinal(({text})=>{base=(base+text).trim();$('draft').value=base})});
+  try{const[a,u]=await within(Promise.all([cap('db'),cap('user')]),10000),id=a&&u&&await within(Promise.resolve(u.id()),5000);if(id){db=a;base='data/users/'+id+'/'}}catch{db=null}
+  await load();show();
+  if(d?.draft)$('draft').value=d.draft;if(d?.form&&view==='about')FIELDS.forEach(f=>$('p-'+f).value=d.form[f]??'');
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({draft:$('draft').value,form:view==='about'?Object.fromEntries(FIELDS.map(f=>[f,$('p-'+f).value])):null}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
