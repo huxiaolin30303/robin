@@ -1,6 +1,6 @@
 // Settings: paste your Cloudflare Worker address between the quotes, then save.
 // Leave it empty to use the app with puzzles only.
-const CHAT_URL = 'robin-chat.xhu-780.workers.dev';
+const CHAT_URL = 'https://robin-chat.xhu-780.workers.dev/';
 
 // Everything below connects the app to your Worker and to the phone's own voice features.
 {
