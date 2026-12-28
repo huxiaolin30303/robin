@@ -51,6 +51,7 @@ button:disabled{opacity:.55;cursor:default}
 .hero{background:var(--sun);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:end}
 .hello{padding-block:10px 36px;align-self:center}.date{font-size:1.15rem;margin-top:10px}
+#fest{display:inline-block;margin-top:10px;background:#b8300f;color:#fff;font-weight:700;border-radius:8px;padding:3px 12px}
 .say{margin-top:22px;background:var(--bg);border-radius:18px;padding:16px 20px;font-size:1.15rem;position:relative}
 .say::after{content:"";position:absolute;right:-16px;top:50%;border:10px solid transparent;border-left-color:var(--bg);border-right:0;border-left-width:17px}
 .scene{display:block;width:100%;height:auto}
@@ -65,7 +66,7 @@ button:disabled{opacity:.55;cursor:default}
 </style>
 <section id="v-home">
 <div class="hero"><div class="wrap">
-<div class="hello"><h1 id="hi" tabindex="-1">您好</h1><p class="date" id="date"></p><p class="say" id="say">请稍等，正在打开今天的内容。</p></div>
+<div class="hello"><h1 id="hi" tabindex="-1">您好</h1><p class="date" id="date"></p><p id="fest" hidden></p><p class="say" id="say">请稍等，正在打开今天的内容。</p></div>
 <svg class="scene" viewBox="0 0 520 360" role="img" aria-label="一只知更鸟站在窗台上，旁边有一杯热茶">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#7cc4e8"/><stop id="s2" offset="1" stop-color="#fbe3b0"/></linearGradient><clipPath id="pane"><rect x="66" y="20" width="388" height="270"/></clipPath></defs>
 <rect x="48" y="2" width="424" height="300" rx="6" fill="#fffaf0"/>
@@ -73,14 +74,14 @@ button:disabled{opacity:.55;cursor:default}
 <path d="M66 214C130 176 190 190 250 206s130-42 204-14v98H66Z" fill="#8bb08a"/><path d="M66 244c90-40 160-14 230-6s110-20 158-14v66H66Z" fill="#5f8d5c"/>
 <path d="M118 246V196h12v50Z" fill="#5d4630"/><path d="M124 128c30 0 42 28 34 48 6 22-16 32-34 28-20 6-42-8-36-30-8-22 8-46 36-46Z" fill="#3f7046"/><path d="M124 128c30 0 42 28 34 48 6 22-16 32-34 28 18-20 22-50 0-76Z" fill="#335c3a"/>
 <path d="M330 236v-34l30-24 30 24v34Z" fill="#fff6e2"/><path d="M322 206l38-32 38 32-6 6-32-26-32 26Z" fill="#a33a20"/><rect x="352" y="214" width="16" height="22" fill="#6b4a2e"/></g>
-<path d="M260 20v270M66 128h388" stroke="#fffaf0" stroke-width="12"/><path d="M66 20h388v8H74v262h-8Z" fill="#d9ccb0"/>
+<path d="M260 20v270M66 128h388" stroke="#fffaf0" stroke-width="12"/><g id="deco"></g><path d="M66 20h388v8H74v262h-8Z" fill="#d9ccb0"/>
 <rect x="20" y="298" width="480" height="26" rx="4" fill="#fffaf0"/><rect x="20" y="314" width="480" height="10" fill="#d9ccb0"/><rect x="34" y="324" width="452" height="36" fill="#000" opacity=".1"/>
 <ellipse cx="236" cy="300" rx="56" ry="5" fill="#000" opacity=".16"/><use href="#robin" x="150" y="156" width="156" height="144"/>
 <path d="M404 246h22c22 0 22 36 0 36h-22" fill="none" stroke="#1f2f52" stroke-width="9"/><path d="M340 232h68v54c0 8-6 14-14 14h-40c-8 0-14-6-14-14Z" fill="#2b4478"/><path d="M392 232h16v54c0 8-6 14-14 14h-12c8-4 10-10 10-18Z" fill="#1f2f52"/><ellipse cx="374" cy="232" rx="34" ry="6" fill="#4a2d18"/>
 <path d="M362 218c-8-12 8-18 0-32M384 218c-8-12 8-18 0-32" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>
 </svg></div></div>
 <div class="wrap"><div class="two">
-<button class="big" id="goPuzzle" disabled><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="2" y="2" width="80" height="80" rx="8" fill="#fff"/><path d="M28 2v80M56 2v80M2 28h80M2 56h80" stroke="#1f2f52" stroke-width="3"/><g font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="22" fill="#1f2f52" text-anchor="middle"><text x="15" y="23">5</text><text x="42" y="50">8</text><text x="69" y="77">2</text><text x="69" y="23" fill="#b8300f">3</text></g></svg><span><strong id="pzTitle">今天的游戏</strong><span id="pzSub"></span></span></button>
+<button class="big" id="goPuzzle" disabled><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="2" y="2" width="80" height="80" rx="8" fill="#fff"/><path d="M28 2v80M56 2v80M2 28h80M2 56h80" stroke="#1f2f52" stroke-width="3"/><g font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="22" fill="#1f2f52" text-anchor="middle"><text x="15" y="23">5</text><text x="42" y="50">8</text><text x="69" y="77">2</text><text x="69" y="23" fill="#b8300f">3</text></g></svg><span><strong id="pzTitle">今天的三个游戏</strong><span id="pzSub"></span></span></button>
 <button class="big talk" id="goChat" disabled><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M10 6h64a8 8 0 0 1 8 8v42a8 8 0 0 1-8 8H40L22 80V64H10a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8Z" fill="#fff"/><use href="#robin" x="18" y="12" width="50" height="46"/></svg><span><strong>和小知聊天</strong><span id="chSub">打个招呼，说说您的一天</span></span></button>
 </div>
 <div class="week"><h2>最近七天</h2><ol id="week"></ol></div></div>
@@ -101,6 +102,11 @@ button:disabled{opacity:.55;cursor:default}
 .words{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.2em),1fr));gap:4px 14px;font-size:1.2rem;font-weight:700}.words .got{text-decoration:line-through;text-decoration-thickness:3px;color:var(--soft);font-weight:400}
 .saying{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.25;font-weight:700}.opts{display:grid;gap:12px;max-width:640px}.opts button{font-size:1.35rem;text-align:left;min-height:68px}
 .opts button:disabled{opacity:1}.opts .right{background:var(--good);color:var(--ink);border-width:4px}.opts .wrong{text-decoration:line-through}
+.cpl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-top:14px;max-width:640px}
+.strips{display:flex;gap:10px}.strips div{writing-mode:vertical-rl;background:#c4220f;color:#ffe9a8;font-weight:700;font-size:1.5rem;line-height:1.2;letter-spacing:.12em;padding:14px 9px;text-align:center;border-radius:3px;box-shadow:inset 0 0 0 3px #e9b949}
+.cpl .opts button{font-size:1.2rem;padding-inline:.7rem}
+.lamp{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;margin-block:10px 18px;max-width:640px}.lamp svg{width:84px;height:120px}.lamp .saying{font-size:clamp(1.3rem,3.6vw,1.9rem);line-height:1.4}
+.ans{padding-left:1.2em;line-height:1.7}
 .win{background:var(--sun);border-radius:20px;padding:22px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center}.win svg{width:110px;height:100px}.win p{margin:6px 0 14px}
 select,input,textarea{background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:56px;padding:.5rem .9rem;width:100%}label{font-weight:700;display:block}
 #levelBox select{width:auto;max-width:100%;margin-top:4px}
@@ -108,10 +114,10 @@ select,input,textarea{background:var(--bg);border:2px solid var(--line);border-r
 </style>
 <section id="v-puzzle" class="wrap page" hidden>
 <h1 id="pzH" tabindex="-1">今天的游戏</h1>
-<div id="win" class="win" hidden><svg aria-hidden="true"><use href="#robin"/></svg><div><h2 id="winT"></h2><p id="winP"></p><button class="main" id="tell">跟小知说说</button></div></div>
+<div class="row" id="kinds" role="group" aria-label="今天的三个游戏"></div>
+<div id="win" class="win" hidden><svg aria-hidden="true"><use href="#robin"/></svg><div><h2 id="winT"></h2><p id="winP"></p><div class="row"><button class="main" id="next"></button><button id="tell">跟小知说说</button></div></div></div>
 <div id="game"></div>
 <div id="levelBox"><label for="level">数独难度</label><select id="level"><option value="small">小棋盘（6×6）</option><option value="easy">简单</option><option value="medium">中等</option><option value="hard">困难</option></select></div>
-<h2>换个游戏</h2><div class="row" id="kinds" role="group" aria-label="换个游戏"></div>
 </section>
 
 <style>
@@ -164,7 +170,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const back=(k,n)=>{const[a,b,c]=k.split('-').map(Number);return key(new Date(a,b-1,c-n,12))};
 const dayNo=k=>{const[a,b,c]=k.split('-').map(Number);return Date.UTC(a,b-1,c)/864e5};
-const NAME={sudoku:'数独',words:'找成语',sayings:'接下句'},KINDS=Object.keys(NAME),Cap=s=>s[0].toUpperCase()+s.slice(1);
+const NAME={sudoku:'数独',words:'找成语',sayings:'接下句',riddles:'猜灯谜',couplets:'对对联'},KINDS=Object.keys(NAME),Cap=s=>s[0].toUpperCase()+s.slice(1);
 const mins=s=>s<90?'一分钟左右':'大约'+Math.round(s/60)+'分钟';
 
 /* ---------- saving ---------- */
@@ -189,12 +195,12 @@ function flush(k){const j=jobs[k];if(!j||j.val==null)return;clearTimeout(j.t);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(jobs).forEach(flush);else tick()});
 
 async function load(){
-  day=key(new Date());
+  await getQuestions();day=key(new Date());
   const all=()=>within(Promise.all([read('profile'),read('memory'),read('log'),read('puzzle-'+day),read('chat-'+day),...[1,2,3,4,5,6,7].map(n=>read('chat-'+back(day,n)))]),10000);
   let r;try{r=await all()}catch{db=null;r=await all()}
   P=r[0]||{};M=r[1]||{facts:[]};L=r[2]||{days:{}};G=r[3]||{};C=r[4]||{msgs:[],told:[]};
   const i=r.slice(5).findIndex(c=>c?.msgs?.length);prev=i<0?null:{ago:i+1,msgs:r[5+i].msgs.slice(-8)};
-  kind=KINDS[dayNo(day)%3];ready=true;
+  kind=nextUp()||'sudoku';ready=true;
   document.documentElement.dataset.size=P.size||'1';
   note('');
   $('goPuzzle').disabled=$('goChat').disabled=false;
@@ -204,30 +210,55 @@ async function tick(){if(ready&&key(new Date())!==day&&(view==='home'||Date.now(
 setInterval(tick,60000);
 
 /* ---------- home ---------- */
-const pick=()=>KINDS[dayNo(day)%3],doneOn=k=>Object.keys(L.days[k]||{});
+const doneOn=k=>Object.keys(L.days[k]||{});
 const part=()=>{const h=new Date().getHours();return h>=5&&h<12?'morning':h>=12&&h<17?'afternoon':'evening'};
 function started(k){const g=k==='sudoku'?G.sudoku?.[P.level||'easy']:G[k];return !!g&&!g.done&&((g.fill&&g.fill!==g.puz)||g.found?.length||g.ans?.length)}
 const DAYS='初一 初二 初三 初四 初五 初六 初七 初八 初九 初十 十一 十二 十三 十四 十五 十六 十七 十八 十九 二十 廿一 廿二 廿三 廿四 廿五 廿六 廿七 廿八 廿九 三十'.split(' ');
-function lunar(d){try{const q=new Intl.DateTimeFormat('zh-CN-u-ca-chinese',{month:'numeric',day:'numeric'}).formatToParts(d),v=t=>q.find(x=>x.type===t).value,m=v('month'),n=parseInt(v('day')),k=parseInt(m.replace(/\D/g,''));const mm=k?(/闰|bis/.test(m)?'闰':'')+['正','二','三','四','五','六','七','八','九','十','冬','腊'][k-1]+'月':m;return DAYS[n-1]?'农历'+mm+DAYS[n-1]:''}catch{return''}}
+// Lunar months from 2026-01-19: 1 is a 30-day month, 0 a 29-day month. LEAP lists which of them are leap months.
+// Kept as a table because some browsers place the new year of 2027 a day late. Covers 2026 to 2060.
+const LSTART='2026-01-19',LBIG='010100100111011010010011011101001001101101010100110101101010100110101101010100101101101010010101110101001010110110100100110111010010010111101001001011101010100101101101010100101101011010010101101101010010101101101001001101110100100101111010010010111010101001011011010100101011011010010101011011010010101011011010010011011101001001011110100100101110110010010110110101001010111010100101011010110010101010110110010101010111010010010111',LEAP=new Set([30,65,98,130,166,200,230,265,300,330,365,400]),LC=new Map();
+function lun(k){if(!LC.has(k)){let n=dayNo(k)-dayNo(LSTART),m=12,v={};if(n>=0)for(let i=0;i<LBIG.length;i++){if(i&&!LEAP.has(i))m=m%12+1;const len=29+ +LBIG[i];if(n<len){v={m,d:n+1,leap:LEAP.has(i)};break}n-=len}LC.set(k,v)}return LC.get(k)}
+function lunar(k){const v=lun(k);return DAYS[v.d-1]?'农历'+(v.m?(v.leap?'闰':'')+['正','二','三','四','五','六','七','八','九','十','冬','腊'][v.m-1]+'月':'')+DAYS[v.d-1]:''}
+
+/* ---------- festivals: each day is [festival, name, which day of its questions] ---------- */
+const FDAY={'1-1':['cny','春节',1],'1-2':['cny','大年初二',2],'1-3':['cny','大年初三',3],'1-14':['lamp','元宵节前一天',0],'1-15':['lamp','元宵节',1],'5-4':['duanwu','端午节前一天',0],'5-5':['duanwu','端午节',1],'7-7':['qixi','七夕',0],'8-14':['moon','中秋节前一天',0],'8-15':['moon','中秋节',1],'9-9':['chongyang','重阳节',0],'12-8':['laba','腊八节',0]};
+const MAIN=['元旦','腊八节','春节','元宵节','端午节','七夕','中秋节','重阳节','冬至'];
+function fest(k){const[y,m,d]=k.split('-').map(Number),yy=y%100,v=lun(k);
+  if(m===1&&d===1)return['ny','元旦',0];
+  if(m===4&&d===Math.floor(yy*.2422+4.81)-(yy>>2))return['qingming','清明节',0];
+  if(m===12&&d===Math.floor(yy*.2422+21.94)-(yy>>2))return['dongzhi','冬至',0];
+  if(v.m===12&&v.d>28){const n=lun(back(k,-1));if(n.m===1&&n.d===1)return['cny','除夕',0]}
+  return v.leap?null:FDAY[v.m+'-'+v.d]||null}
+const eve=f=>f[1].endsWith('前一天')?f[1].slice(0,-3):'';
+function coming(k){for(let n=1;n<=10;n++){const f=fest(back(k,-n));if(f&&MAIN.includes(f[1]))return{n,name:f[1]}}return null}
+
+/* ---------- which three games ---------- */
+const PAIRS=[['words','sayings'],['riddles','couplets'],['words','riddles'],['sayings','couplets'],['words','couplets'],['sayings','riddles']];
+const games=k=>{const f=fest(k);return['sudoku',...(f?FEST[f[0]].games:PAIRS[dayNo(k)%6])]};
+const nextUp=()=>{const T=games(day),left=T.filter(k=>!L.days[day]?.[k]);return left.find(started)||left[0]};
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join('、')+'和'+a.at(-1);
 function hello(){
-  const now=doneOn(day),y=back(day,1),yd=doneOn(y),t=pick();
-  if(now.length)return`今天的${NAME[now[0]]}您做完了，真棒！来跟我说说吧。`;
-  if(started(t))return`刚才的${NAME[t]}还给您留着呢，随时可以接着玩。`;
-  if(yd.length)return`昨天的${NAME[yd[0]]}您用了${mins(L.days[y][yd[0]].secs)}就做完了。今天给您带来了${NAME[t]}。`;
-  return`见到您真高兴！今天给您带来了新游戏：${NAME[t]}。`;
+  const T=games(day),now=doneOn(day),y=back(day,1),yd=doneOn(y),n=nextUp(),f=fest(day);
+  if(!n)return'今天三个游戏都做完了，真了不起！来跟我说说吧。';
+  if(now.length)return`今天的${NAME[now[0]]}您做完了，真棒！接下来还有${NAME[n]}。`;
+  if(f)return(eve(f)?`明天就是${eve(f)}了。`:FEST[f[0]].greet)+'今天的游戏里有节日题目。';
+  if(started(n))return`刚才的${NAME[n]}还给您留着呢，随时可以接着玩。`;
+  return(yd.length?`昨天的${NAME[yd[0]]}您用了${mins(L.days[y][yd[0]].secs)}就做完了。`:'见到您真高兴！')+`今天有${list(T.map(k=>NAME[k]))}。`;
 }
 function home(){
   const now=new Date(),p=part(),h=now.getHours()+now.getMinutes()/60;
   $('hi').textContent=(P.name?P.name+'，':'')+(p==='morning'?'早上好':p==='evening'?'晚上好':'下午好');
-  $('date').innerHTML=now.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'}).replace(/(日)(星期)/,'$1 $2')+(lunar(now)?` <span class="lunar">${esc(lunar(now))}</span>`:'');
+  $('date').innerHTML=now.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'}).replace(/(日)(星期)/,'$1 $2')+(lunar(key(now))?` <span class="lunar">${esc(lunar(key(now)))}</span>`:'');
   const c=p==='morning'?['#8fcdea','#ffe2a6']:p==='afternoon'?['#5db3e4','#d6eefa']:h>=17&&h<20?['#4a4f8c','#f29a6b']:['#141d42','#3a4a80'];
   $('s1').setAttribute('stop-color',c[0]);$('s2').setAttribute('stop-color',c[1]);
   const x=p==='evening'?400:110+Math.max(0,Math.min(1,(h-6)/11))*280,yy=p==='evening'?72:70+Math.abs(h-12)*9;
   $('orb').innerHTML=p==='evening'?'<circle cx="400" cy="72" r="24" fill="#fff6d8"/><circle cx="410" cy="66" r="21" fill="'+c[0]+'"/><g fill="#fff"><circle cx="110" cy="60" r="2.5"/><circle cx="190" cy="90" r="2"/><circle cx="310" cy="56" r="2.5"/></g>':`<circle cx="${x}" cy="${yy}" r="40" fill="#fff3b8" opacity=".6"/><circle cx="${x}" cy="${yy}" r="27" fill="#ffc21f"/>`;
   if(!ready)return;
-  const t=pick(),d=L.days[day]?.[t];$('say').textContent=hello();
-  $('pzTitle').textContent=(d?'看看今天的':started(t)?'接着玩':'今天的游戏：')+NAME[t];
-  $('pzSub').textContent=d?'做完了，用了'+mins(d.secs)+'。还有别的游戏。':'每天都有新的';
+  const T=games(day),n=nextUp();$('say').textContent=hello();
+  const f=fest(day),c2=coming(day);$('fest').hidden=!f&&!c2;$('fest').textContent=f?(eve(f)?'明天就是'+eve(f):'今天是'+f[1]):c2?`还有${c2.n}天就是${c2.name}`:'';
+  $('deco').innerHTML=f&&['ny','cny','lamp','moon'].includes(f[0])?[102,418].map(x=>`<path d="M${x} 20v18M${x} 88v22" stroke="#e9b949" stroke-width="4"/><ellipse cx="${x}" cy="63" rx="29" ry="24" fill="#d9301a"/><path d="M${x} 39c-14 8-14 40 0 48c14-8 14-40 0-48Z" fill="#f0593a"/><path d="M${x-14} 39h28M${x-14} 87h28" stroke="#e9b949" stroke-width="6"/>`).join(''):'';
+  $('pzTitle').textContent='今天的三个游戏';
+  $('pzSub').textContent=!n?'三个都做完了':started(n)?'接着玩'+NAME[n]:T.map(k=>NAME[k]).join('、');
   $('chSub').textContent=C.msgs.length?'接着刚才的聊':'打个招呼，说说您的一天';
   $('week').innerHTML=[6,5,4,3,2,1,0].map(n=>{const k=back(day,n),on=doneOn(k),[a,b,c]=k.split('-').map(Number),dt=new Date(a,b-1,c,12);
     return`<li class="${on.length?'on ':''}${n?'':'now'}"><b>${'日一二三四五六'[dt.getDay()]}</b>${c}<svg viewBox="0 0 32 32" role="img" aria-label="${on.length?'做完了':n?'没有玩':'还没做完'}">${on.length?'<path d="M6 17l7 7L26 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M11 16h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'}</svg></li>`}).join('');
@@ -244,7 +275,7 @@ function show(){
 }
 const go=v=>{if(location.hash.slice(1)===v)show();else location.hash=v};
 addEventListener('hashchange',show);
-$('homeBtn').onclick=()=>go('');$('aboutBtn').onclick=()=>go('about');$('goPuzzle').onclick=()=>{kind=pick();go('puzzle')};$('goChat').onclick=$('tell').onclick=()=>go('chat');
+$('homeBtn').onclick=()=>go('');$('aboutBtn').onclick=()=>go('about');$('goPuzzle').onclick=()=>{kind=nextUp()||'sudoku';go('puzzle')};$('goChat').onclick=$('tell').onclick=()=>go('chat');
 
 /* ---------- puzzles ---------- */
 function rng(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -267,15 +298,16 @@ function makeSudoku(lv,k){const[N,br,bc,want]=LV[lv],r=rng(k+lv),sol=solve(Array
 let sel=-1,undo=[],pencil=false,cells=[];
 function finish(k,g,extra={}){g.done=true;(L.days[day]??={})[k]??={secs:g.secs,hints:g.hints||0,...extra};save('log',L);keepG();flush('puzzle-'+day);showWin(k);$('win').scrollIntoView({block:'center'})}
 function showWin(k){const g=k==='sudoku'?G.sudoku[P.level||'easy']:G[k];$('win').hidden=!g.done;if(!g.done)return;
-  $('winT').textContent=k==='sayings'?`${g.ans.length}题答对了${g.ans.filter(a=>a.ok).length}题`:'做完了，真棒！';
-  $('winP').textContent=`用了${mins(g.secs)}${g.hints?`，看了${g.hints}次提示`:''}。明天有新的，今天还可以玩玩别的。`}
+  $('winT').textContent=g.ans?`${g.ans.length}题答对了${g.ans.filter(a=>a.ok).length}题`:'做完了，真棒！';
+  $('winP').textContent=`用了${mins(g.secs)}${g.hints?`，看了${g.hints}次提示`:''}。${nextUp()?'':'今天三个游戏都做完了，明天有新的。'}`;const n=nextUp();$('next').hidden=!n;$('next').textContent=n?'接着玩：'+NAME[n]:''}
 function puzzle(){
-  $('kinds').innerHTML=KINDS.map(k=>`<button data-k="${k}" aria-pressed="${k===kind}">${Cap(NAME[k])}${doneOn(day).includes(k)?'（已完成）':''}</button>`).join('');
-  $('pzH').textContent=kind===pick()?'今天的游戏：'+NAME[kind]:NAME[kind];
+  if(!games(day).includes(kind))kind='sudoku';$('kinds').innerHTML=games(day).map(k=>`<button data-k="${k}" aria-pressed="${k===kind}">${Cap(NAME[k])}${doneOn(day).includes(k)?' ✓<span style="position:absolute;clip-path:inset(50%)">已完成</span>':''}</button>`).join('');
+  $('pzH').textContent=NAME[kind];
   $('levelBox').hidden=kind!=='sudoku';$('level').value=P.level||'easy';undo=[];sel=-1;
-  ({sudoku,words,sayings})[kind]();showWin(kind);
+  (kind==='sudoku'?sudoku:kind==='words'?words:quiz)();showWin(kind);
 }
 $('kinds').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;puzzle();scrollTo(0,0);$('pzH').focus({preventScroll:true})}};
+$('next').onclick=()=>{kind=nextUp()||'sudoku';puzzle();scrollTo(0,0);$('pzH').focus({preventScroll:true})};
 $('level').onchange=e=>{P.level=e.target.value;save('profile',P);puzzle();scrollTo(0,0)};
 setInterval(()=>{if(view!=='puzzle'||document.hidden||Date.now()-last>12e4)return;const g=kind==='sudoku'?G.sudoku?.[P.level||'easy']:G[kind];if(g&&!g.done)g.secs++},1000);
 
@@ -311,10 +343,22 @@ function sudoku(){
   paint();
 }
 
-const THEMES={'动物成语':'画龙点睛 守株待兔 亡羊补牢 马到成功 井底之蛙 狐假虎威 对牛弹琴 鹤立鸡群','数字成语':'一心一意 三心二意 四通八达 五颜六色 七上八下 九牛一毛 十全十美 百发百中','四季风光':'春暖花开 秋高气爽 鸟语花香 山清水秀 风和日丽 万紫千红 冰天雪地 绿树成荫','吉祥话':'恭喜发财 万事如意 年年有余 五福临门 心想事成 吉祥如意 花好月圆 福如东海','读书学习':'学而不厌 温故知新 勤能补拙 熟能生巧 开卷有益 手不释卷 博览群书 专心致志','历史故事':'完璧归赵 负荆请罪 卧薪尝胆 三顾茅庐 草船借箭 望梅止渴 破釜沉舟 纸上谈兵','美好品德':'助人为乐 拾金不昧 言而有信 尊老爱幼 大公无私 见义勇为 谦虚谨慎 勤俭节约','情谊':'同甘共苦 情同手足 志同道合 风雨同舟 肝胆相照 高山流水 一见如故 亲如一家','吃喝与丰收':'山珍海味 美味佳肴 粗茶淡饭 津津有味 狼吞虎咽 丰衣足食 画饼充饥 五谷丰登','好精神':'精神抖擞 老当益壮 神采奕奕 生龙活虎 容光焕发 红光满面 朝气蓬勃 自强不息'};
+const THEMES={'动物成语':'画龙点睛 守株待兔 亡羊补牢 马到成功 井底之蛙 狐假虎威 对牛弹琴 鹤立鸡群','数字成语':'一心一意 三心二意 四通八达 五颜六色 七上八下 九牛一毛 十全十美 百发百中','四季风光':'春暖花开 秋高气爽 鸟语花香 山清水秀 风和日丽 万紫千红 冰天雪地 绿树成荫','吉祥话':'恭喜发财 万事如意 年年有余 五福临门 心想事成 吉祥如意 花好月圆 福如东海','读书学习':'学而不厌 温故知新 勤能补拙 熟能生巧 开卷有益 手不释卷 博览群书 专心致志','历史故事':'完璧归赵 负荆请罪 卧薪尝胆 三顾茅庐 草船借箭 望梅止渴 破釜沉舟 纸上谈兵','美好品德':'助人为乐 拾金不昧 言而有信 尊老爱幼 大公无私 见义勇为 谦虚谨慎 勤俭节约','情谊':'同甘共苦 情同手足 志同道合 风雨同舟 肝胆相照 高山流水 一见如故 亲如一家','吃喝与丰收':'山珍海味 美味佳肴 粗茶淡饭 津津有味 狼吞虎咽 丰衣足食 画饼充饥 五谷丰登','颜色成语':'青红皂白 白手起家 绿水青山 黑白分明 青出于蓝 桃红柳绿 金碧辉煌 白纸黑字','眼耳手足':'眉开眼笑 手舞足蹈 耳聪目明 口是心非 胸有成竹 心直口快 眼疾手快 脚踏实地','天地四方':'天长地久 顶天立地 四面八方 南来北往 天南地北 东奔西走 海阔天空 开天辟地','风雨雪':'风调雨顺 雨过天晴 风吹草动 和风细雨 乘风破浪 雪中送炭 春风化雨 呼风唤雨','欢欢喜喜':'喜气洋洋 欢天喜地 笑逐颜开 兴高采烈 喜出望外 心花怒放 谈笑风生 乐在其中','花草树木':'雨后春笋 百花齐放 落叶归根 枝繁叶茂 开花结果 奇花异草 青梅竹马 柳暗花明','用心做事':'持之以恒 精益求精 全力以赴 有条有理 水到渠成 一鼓作气 未雨绸缪 有始有终','寓言故事':'愚公移山 刻舟求剑 掩耳盗铃 画蛇添足 叶公好龙 杯弓蛇影 买椟还珠 滥竽充数','一家人':'天伦之乐 合家欢乐 儿孙满堂 白头偕老 相亲相爱 安居乐业 和睦相处 四世同堂','龙凤虎马':'龙飞凤舞 龙马精神 虎头蛇尾 如鱼得水 鱼跃龙门 莺歌燕舞 鸡犬相闻 老马识途','好精神':'精神抖擞 老当益壮 神采奕奕 生龙活虎 容光焕发 红光满面 朝气蓬勃 自强不息'};
 const FILL='人们来到家门前看见小河东西南北青草白云田里牛车灯火茶水桌椅书本笔墨衣食住行城市乡村早晚星月江湖船桥石木竹梅兰菊桃李柳松';
-function makeWords(k){const N=8,names=Object.keys(THEMES),theme=names[(dayNo(k)/3|0)%names.length];
-  for(let t=0;;t++){const r=rng(k+'w'+t),g=Array(N*N).fill(''),ws=mix(THEMES[theme].split(' '),r).slice(0,6);let ok=true;
+/* Choosing questions: replay every day since START and always take what was used longest ago,
+   so everyone gets the same questions and nothing comes back until the list runs out. */
+const START='2026-12-28',seen=new Map();
+const FROM=new Map();                     // questions from questions.txt, and the day each one starts
+function choose(kind,k,all,want){
+  const memo=kind+k;if(seen.has(memo))return seen.get(memo);
+  const last=new Map(),h=x=>rng(x)(),on=d=>all.filter(i=>(FROM.get(kind+i)||'')<=d);let occ=0,out=on(k).slice(0,want(k));
+  for(let d=START;d<=k;d=back(d,-1)){if(!games(d).includes(kind))continue;const n=want(d);if(!n)continue;
+    const b=i=>last.has(i)?last.get(i)>>2:-1;
+    out=on(d).map(i=>[b(i),h(i+'/'+occ),i]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).slice(0,n).map(x=>x[2]);
+    out.forEach(i=>last.set(i,occ));occ++}
+  seen.set(memo,out);return out}
+function makeWords(k){const N=8,f=fest(k),own=f&&FEST[f[0]].words,theme=own?own[0]:choose('words',k,Object.keys(THEMES),d=>{const g=fest(d);return g&&FEST[g[0]].words?0:1})[0],bank=own?own[1]:THEMES[theme];
+  for(let t=0;;t++){const r=rng(k+'w'+t),g=Array(N*N).fill(''),ws=mix(bank.split(' '),r).slice(0,6);let ok=true;
     for(const w of[...ws].sort((a,b)=>b.length-a.length)){let set=false;for(let n=0;n<200&&!set;n++){const[dx,dy]=[[1,0],[0,1],[1,1]][r()*3|0],x=r()*(N-dx*(w.length-1))|0,y=r()*(N-dy*(w.length-1))|0,at=[...w].map((_,i)=>(y+dy*i)*N+x+dx*i);if(at.every((p,i)=>!g[p]||g[p]===w[i])){at.forEach((p,i)=>g[p]=w[i]);set=true}}ok&&=set}
     if(ok)return{theme,grid:g.map(c=>c||FILL[r()*FILL.length|0]).join(''),words:ws,found:[],secs:0,hints:0,done:false}}}
 function words(){
@@ -374,16 +418,260 @@ const SAY=`路遥知马力|日久见人心|山高见太阳|水深见鱼游
 冬吃萝卜夏吃姜|不劳医生开药方|一年四季喝鸡汤|春天多种绿豆秧
 笑一笑|十年少|没烦恼|身体好
 塞翁失马|焉知非福|骑牛回家|明日再找
-儿行千里|母担忧|父相送|家书到`.split('\n').map(s=>s.split('|'));
-function sayings(){
-  if(/[a-z]/i.test(G.sayings?.qs?.[0]?.q||''))delete G.sayings;const g=G.sayings??=(()=>{const cyc=dayNo(day)/3|0,order=mix(SAY.keys(),rng('sayings'+(cyc/5|0))),r=rng(day+'s');return{qs:order.slice(cyc%5*8,cyc%5*8+8).map(i=>({q:SAY[i][0],a:SAY[i][1],o:mix(SAY[i].slice(1),r)})),ans:[],secs:0,hints:0,done:false}})();
+儿行千里|母担忧|父相送|家书到
+老骥伏枥|志在千里|日行千里|步步高升
+身在福中|不知福|多快乐|要惜福
+知足者|常乐|长寿|富贵
+和气|生财|生金|待客
+家和|万事兴|子孙多|饭菜香
+礼轻|情意重|人不怪|路途远
+一个巴掌|拍不响|打不疼|五根指
+三天打鱼|两天晒网|四天卖鱼|两天补船
+车到山前|必有路|要停车|慢慢行
+船到桥头|自然直|要靠岸|先收帆
+磨刀不误|砍柴工|切菜人|吃饭时
+水滴|石穿|成河|不断
+绳锯|木断|石开|铁弯
+有志者|事竟成|走千里|不怕难
+有志不在|年高|力大|钱多
+吃一堑|长一智|饱三天|退一步
+失败是|成功之母|常有的事|一时之气
+熟能|生巧|成师|过关
+三人行|必有我师焉|一路有说笑|两人走前头
+己所不欲|勿施于人|不必多言|留给自己
+学而时习之|不亦说乎|不亦难乎|不亦久乎
+有朋自远方来|不亦乐乎|不亦远乎|不亦累乎
+温故|而知新|而忘忧|而思源
+敏而好学|不耻下问|不怕天黑|不用老师
+床前明月光|疑是地上霜|照我旧衣裳|夜深人未眠
+春眠不觉晓|处处闻啼鸟|窗外雨声小|日高人起早
+夜来风雨声|花落知多少|梦醒天未晓|屋漏水不少
+锄禾日当午|汗滴禾下土|回家吃晌午|树下把扇舞
+谁知盘中餐|粒粒皆辛苦|顿顿都香甜|家家有米煮
+白日依山尽|黄河入海流|飞鸟入林中|长江天际流
+红豆生南国|春来发几枝|秋来叶满枝|花开有几时
+遥知兄弟登高处|遍插茱萸少一人|共饮菊花酒一樽|望见家乡万里云
+慈母手中线|游子身上衣|灯下补旧衣|家中儿女衣
+春风又绿江南岸|明月何时照我还|一江春水向东流|两岸桃花次第开
+停车坐爱枫林晚|霜叶红于二月花|山中处处有人家|秋风吹落满园花
+借问酒家何处有|牧童遥指杏花村|路人笑答在前村|小桥流水绕孤村
+清明时节雨纷纷|路上行人欲断魂|家家门前柳色新|田里农夫忙种春
+两个黄鹂鸣翠柳|一行白鹭上青天|几只燕子落屋檐|满池荷叶碧连天
+飞流直下三千尺|疑是银河落九天|一条白练挂山前|水花飞溅满山川
+桃花潭水深千尺|不及汪伦送我情|且看渔舟水上行|清风明月伴君行
+朝辞白帝彩云间|千里江陵一日还|万里长江入海湾|轻舟随水过青山
+两岸猿声啼不住|轻舟已过万重山|行人走在半山间|夜半钟声到客船
+野火烧不尽|春风吹又生|秋雨浇不灭|来年叶更青
+随风潜入夜|润物细无声|落叶满空庭|吹灯到天明
+好雨知时节|当春乃发生|入夏更分明|落地便无声
+忽如一夜春风来|千树万树梨花开|家家户户把门开|满山遍野杜鹃开
+大漠孤烟直|长河落日圆|黄沙接远天|边关月正圆
+会当凌绝顶|一览众山小|伸手摘星辰|白云脚下绕
+山重水复疑无路|柳暗花明又一村|回头再问过路人|桥头坐着钓鱼人
+小荷才露尖尖角|早有蜻蜓立上头|便有游鱼水下游|摇摇摆摆在池头
+天苍苍，野茫茫|风吹草低见牛羊|骑马走过小山岗|牧人歌声多嘹亮
+但愿人长久|千里共婵娟|年年庆团圆|岁岁都平安
+人有悲欢离合|月有阴晴圆缺|花有红黄蓝白|天有春夏秋冬
+不识庐山真面目|只缘身在此山中|只因云雾太朦胧|不如改日再相逢
+横看成岭侧成峰|远近高低各不同|山前山后有人踪|春夏秋冬景不同
+墙角数枝梅|凌寒独自开|花香满院来|春到满枝开
+爆竹声中一岁除|春风送暖入屠苏|家家户户贴桃符|儿童欢笑满街呼
+葡萄美酒夜光杯|欲饮琵琶马上催|举杯邀月醉一回|与君同饮不思归
+夕阳无限好|只是近黄昏|明日又逢春|照我去归村
+春种一粒粟|秋收万颗子|夏日勤浇水|冬来满仓米
+清明前后|种瓜点豆|收麦割稻|下河捉虾
+八月十五云遮月|正月十五雪打灯|九月初九雨淋头|十月初一北风吹
+一场秋雨|一场寒|满地黄|叶落完
+春捂秋冻|不生杂病|不怕下雨|不用洗衣
+早睡早起|身体好|吃得多|不怕冷
+早吃好，午吃饱|晚吃少|晚喝茶|晚早睡
+百闻|不如一见|不如一问|不如一走
+路不拾遗|夜不闭户|人不说谎|车不停留
+耳听为虚|眼见为实|口说为凭|手摸为真
+不怕慢|只怕站|只怕远|只怕累
+一人做事|一人当|一人忙|一人知
+得饶人处|且饶人|莫多言|常微笑
+退一步|海阔天空|再走两步|心里难过
+滴水之恩|当涌泉相报|记在本子上|不必挂心头
+一方有难|八方支援|四处打听|大家着急
+麻雀虽小|五脏俱全|飞得很高|叫声响亮
+打铁还需|自身硬|炉火旺|力气大
+强扭的瓜|不甜|不圆|不大
+心急吃不了|热豆腐|隔夜饭|生鸡蛋
+平时不烧香|临时抱佛脚|年底才上山|有事才出门`.split('\n').map(s=>s.split('|'));
+const cut=t=>t.split('\n').map(s=>s.split('|'));
+const RID=cut(`麻屋子，红帐子，里面住着个白胖子|打一食物|花生|核桃|红枣
+红公鸡，绿尾巴，身体钻到地底下|打一蔬菜|胡萝卜|辣椒|洋葱
+千条线，万条线，掉到水里看不见|打一自然现象|雨|雾|霜
+有时落在山腰，有时挂在树梢，有时像面圆镜，有时像把镰刀|打一天上的东西|月亮|太阳|星星
+身穿绿衣裳，肚里水汪汪，生的子儿多，个个黑脸膛|打一水果|西瓜|葡萄|梨
+远看山有色，近听水无声，春去花还在，人来鸟不惊|打一物|画|镜子|窗户
+弟兄七八个，围着柱子坐，大家一分开，衣服都扯破|打一食物|大蒜|橘子|花生
+小时着黑衣，大时穿绿袍，水里过日子，岸上来睡觉|打一动物|青蛙|乌龟|鸭子
+耳朵长，尾巴短，只吃菜，不吃饭|打一动物|兔子|山羊|松鼠
+头戴大红帽，身披五彩衣，好像当家人，一早催人起|打一动物|公鸡|孔雀|鹦鹉
+说它是头牛，不会拉犁走，说它力气小，背着房子走|打一动物|蜗牛|乌龟|螃蟹
+八把尖刀，两把剪刀，身背皮箱，走路横跑|打一动物|螃蟹|龙虾|蝎子
+一个小姑娘，生在水中央，身穿粉红衫，坐在绿船上|打一植物|荷花|菱角|桃花
+兄弟几个真和气，天天并肩坐一起，少时喜欢绿衣服，老来都穿黄色衣|打一水果|香蕉|柿子|梨
+黄包袱，包黑豆，尝一口，甜水流|打一水果|梨|香蕉|山楂
+四四方方一块田，零零碎碎卖铜钱|打一食物|豆腐|汤圆|花生
+上不怕水，下不怕火，家家厨房，都有一个|打一用品|锅|筷子|菜刀
+姐妹两人一样长，厨房进出总成双，酸甜苦辣千般味，总让她们第一尝|打一用品|筷子|勺子|茶杯
+独木造高楼，没瓦没砖头，人在水下走，水在人上流|打一用品|雨伞|水车|凉亭
+有风不动无风动，不动无风动有风|打一用品|扇子|风车|风筝
+又圆又扁肚里空，有面镜子在当中，人人都要低头照，摸脸搓手又鞠躬|打一用品|脸盆|茶壶|水缸
+一匹马儿两人骑，这边高来那边低，虽然马儿不走路，两人骑着笑嘻嘻|打一玩具|跷跷板|秋千|陀螺
+天上一面鼓，藏在云深处，响时先冒火，声音震山谷|打一自然现象|雷|冰雹|大风
+弯弯一座彩色桥，高高挂在半山腰，七色鲜艳真正好，一会儿工夫不见了|打一自然现象|彩虹|晚霞|月亮
+小小白花天上栽，一夜北风花盛开，千变万化六个瓣，飘呀飘呀落下来|打一自然现象|雪|霜|云
+解落三秋叶，能开二月花，过江千尺浪，入竹万竿斜|打一自然现象|风|雨|云
+年纪不大，胡子一把，不论见谁，总叫妈妈|打一动物|山羊|猫|公鸡
+像猫不是猫，身穿花皮袄，山中称霸王，寅年它当家|打一动物|老虎|狮子|豹子
+身子像个小逗点，摇着一条小尾巴，从小就在水里游，长大吃虫叫呱呱|打一动物|蝌蚪|小鱼|泥鳅
+小飞机，纱翅膀，飞来飞去灭虫忙，低飞雨，高飞晴，气象预报它内行|打一动物|蜻蜓|蝴蝶|麻雀
+身穿黑缎袍，尾巴像剪刀，冬天向南去，春天回来早|打一动物|燕子|喜鹊|乌鸦
+肥腿子，尖鼻子，穿裙子，背屋子|打一动物|乌龟|螃蟹|蜗牛
+脚儿小，腿儿高，戴红帽，穿白袍|打一动物|丹顶鹤|公鸡|大白鹅
+会飞不是鸟，两翅没羽毛，白天休息晚活动，捕捉蚊子本领高|打一动物|蝙蝠|猫头鹰|萤火虫
+一条小小虫，自己做灯笼，躲在灯笼里，变个飞仙女|打一动物|蚕|萤火虫|蚯蚓
+小小诸葛亮，独坐中军帐，摆下八卦阵，专捉飞来将|打一动物|蜘蛛|螳螂|壁虎
+冬天蟠龙卧，夏天枝叶开，龙须往上长，珍珠往下排|打一水果|葡萄|荔枝|樱桃
+紫色树，紫色花，紫花谢了结紫瓜，紫瓜里面装芝麻|打一蔬菜|茄子|豆角|辣椒
+生在山中，颜色相同，泡在水中，有绿有红|打一饮品|茶叶|咖啡|豆浆
+有根不落地，有叶不开花，街上有得卖，园里不种它|打一蔬菜|豆芽|韭菜|白菜
+红口袋，绿口袋，有人怕，有人爱|打一蔬菜|辣椒|黄瓜|茄子
+圆圆脸儿像苹果，又酸又甜营养多，既能做菜吃，又可当水果|打一蔬菜|西红柿|南瓜|土豆
+小小金坛子，装着金饺子，吃掉金饺子，吐出白珠子|打一水果|橘子|石榴|桃子
+身体白又胖，常在泥中藏，浑身是蜂窝，生熟都能尝|打一蔬菜|莲藕|山药|萝卜
+会走没有腿，会说没有嘴，它会告诉你，何时起来何时睡|打一用品|钟表|收音机|日历
+你哭他就哭，你笑他就笑，你问他是谁，他说你知道|打一用品|镜子|照片|电视机
+有个好朋友，天天跟我走，有时走在前，有时走在后，我和他说话，就是不开口|打一物|影子|鞋子|帽子
+小小一条龙，胡须硬似鬃，活着没点血，熟了满身红|打一动物|虾|泥鳅|鲤鱼
+五个兄弟，住在一起，名字不同，高矮不齐|打一人体部位|手指|牙齿|眉毛
+左一片，右一片，隔座山头不见面|打一人体部位|耳朵|嘴唇|头发
+红门楼，白院墙，里头坐个胖儿郎|打一人体部位|嘴巴|鼻子|耳朵
+一加一|打一字，不是“二”|王|三|土|“一”和“一”中间加上“＋”，就是“王”
+十五天|打一字|胖|明|朋|十五天是半个月，“月”加“半”就是“胖”
+一口咬掉牛尾巴|打一字|告|吃|合|“牛”少了下面一截，再加“口”就是“告”
+人在草木中|打一字|茶|荣|花|上面是草，中间是“人”，下面是“木”
+大雨落在横山上|打一字|雪|雷|岩|上面是“雨”，下面是横过来的“山”
+七十二小时|打一字|晶|朝|时|七十二小时是三日，三个“日”就是“晶”
+一人一张口，口下长只手|打一字|拿|抬|哈|“人、一、口、手”合起来就是“拿”
+九十九|打一字|白|旧|十|一百少一，“百”去掉“一”就是“白”
+太阳西边下，月亮东边挂|打一字|明|阳|晴|西边（左边）是“日”，东边（右边）是“月”
+两人土上说悄悄话|打一字|坐|从|众|两个“人”在“土”上，就是“坐”
+千里相逢|打一字|重|量|野|“千”和“里”叠在一起就是“重”
+一点一横长，一撇到南洋，南洋有个人，只有一寸长|打一字|府|庙|店|“广”下面有“人”和“寸”
+三人同日去看花|打一字|春|晶|昌|“三、人、日”合起来就是“春”
+王先生，白小姐，坐在一块石头上|打一字|碧|皇|泉|“王”和“白”在上，“石”在下
+上下一体|打一字|卡|止|正|“上”和“下”连在一起就是“卡”
+田里长草|打一字|苗|男|菜|“草”字头下面是“田”
+山上还有山|打一字|出|岩|峰|两个“山”叠起来，看着就是“出”
+有水能养鱼虾，有土能种庄稼，有人不是你我，有马走遍天下|打一字|也|田|方|加水是“池”，加土是“地”，加人是“他”，加马是“驰”`);
+const CPL=cut(`海阔凭鱼跃|天高任鸟飞
+明月松间照|清泉石上流
+野旷天低树|江清月近人
+感时花溅泪|恨别鸟惊心
+星垂平野阔|月涌大江流
+绿树村边合|青山郭外斜
+山光悦鸟性|潭影空人心
+潮平两岸阔|风正一帆悬
+海日生残夜|江春入旧年
+行到水穷处|坐看云起时
+江流天地外|山色有无中
+露从今夜白|月是故乡明
+气蒸云梦泽|波撼岳阳城
+草枯鹰眼疾|雪尽马蹄轻
+细雨鱼儿出|微风燕子斜
+云霞出海曙|梅柳渡江春
+蝉噪林逾静|鸟鸣山更幽
+树树皆秋色|山山唯落晖
+鸡声茅店月|人迹板桥霜
+开轩面场圃|把酒话桑麻
+室雅何须大|花香不在多
+无边落木萧萧下|不尽长江滚滚来
+沉舟侧畔千帆过|病树前头万木春
+身无彩凤双飞翼|心有灵犀一点通
+窗含西岭千秋雪|门泊东吴万里船
+晴川历历汉阳树|芳草萋萋鹦鹉洲
+三山半落青天外|二水中分白鹭洲
+日出江花红胜火|春来江水绿如蓝
+疏影横斜水清浅|暗香浮动月黄昏
+无可奈何花落去|似曾相识燕归来
+书山有路勤为径|学海无涯苦作舟
+宝剑锋从磨砺出|梅花香自苦寒来
+近水楼台先得月|向阳花木易为春
+世事洞明皆学问|人情练达即文章
+几处早莺争暖树|谁家新燕啄春泥
+乱花渐欲迷人眼|浅草才能没马蹄
+接天莲叶无穷碧|映日荷花别样红
+水光潋滟晴方好|山色空蒙雨亦奇
+穿花蛱蝶深深见|点水蜻蜓款款飞
+留连戏蝶时时舞|自在娇莺恰恰啼
+有意栽花花不发|无心插柳柳成荫
+四面荷花三面柳|一城山色半城湖
+溪云初起日沉阁|山雨欲来风满楼
+漠漠水田飞白鹭|阴阴夏木啭黄鹂
+江间波浪兼天涌|塞上风云接地阴
+残星几点雁横塞|长笛一声人倚楼
+黑发不知勤学早|白首方悔读书迟
+海到无边天作岸|山登绝顶我为峰
+虚心竹有低头叶|傲骨梅无仰面花
+清风明月本无价|近水远山皆有情
+静坐常思己过|闲谈莫论人非|早起先扫庭院|出门不忘带伞
+绿水本无忧因风皱面|青山原不老为雪白头|白云常作伴随雨下山|小桥人不见流水人家
+上海自来水来自海上|山西运煤车煤运西山|北京烤鸭店开在北京|黄河大铁桥桥下黄河
+风声雨声读书声声声入耳|家事国事天下事事事关心|大河小河千条河河河归海|春花夏花满园花花花争艳`);
+const FEST={
+ny:{games:['couplets','riddles'],greet:'元旦快乐！祝您新的一年身体健康。',couplets:'旧岁又添几个喜|新年更上一层楼\n春风得意花铺路|喜气盈门鸟唱歌',riddles:'一物生来真稀奇，身穿三百多件衣，每天给它脱一件，年底剩下一张皮|打一用品|日历|洋葱|竹笋\n太阳刚刚升出地面|打一字|旦|早|旧|“日”在地平线“一”的上面，就是“旦”，元旦的“旦”'},
+laba:{games:['sayings','riddles'],greet:'今天是腊八节，该喝腊八粥了。',sayings:'小孩小孩你别馋|过了腊八就是年|过了中秋就开学|吃完饺子才有钱\n腊七腊八|冻掉下巴|开满荷花|下河捉虾',riddles:'红豆花生加莲子，熬成一锅甜又稠，腊月初八喝一口|打一食物|腊八粥|绿豆汤|豆浆'},
+cny:{games:['couplets','riddles'],greet:'过年好！祝您身体健康，万事如意。',couplets:'爆竹声中辞旧岁|梅花香里报新春\n和顺一门有百福|平安二字值千金\n天增岁月人增寿|春满乾坤福满门\n一帆风顺年年好|万事如意步步高\n春回大地千山秀|日照神州万里明\n财源滚滚随春到|喜气洋洋伴福来\n春雨丝丝润万物|红梅点点绣千山\n五湖四海皆春色|万水千山尽朝晖',riddles:'除夕夜里不睡觉，全家坐着等天亮|打一过年习俗|守岁|拜年|贴春联\n兄弟两个一般高，过年站在门两旁，满身都是吉祥话|打一过年用品|春联|灯笼|鞭炮\n南边来了一群鹅，扑通扑通跳下河，沉下去，浮上来，捞起一看肚里有馅儿|打一食物|饺子|面条|年糕\n红纸身子圆筒腰，点着辫子蹦得高，一声大响真热闹|打一过年用品|爆竹|蜡烛|灯笼\n红衣裳，扁扁样，孩子拜年才拿到，打开里面有钱装|打一过年用品|红包|春联|年画\n名字听着年年高，又甜又糯黏嘴角|打一食物|年糕|饺子|月饼\n有头有尾不是真，许多人们举着它，锣鼓一响满街游|打一过年活动|舞龙|放鞭炮|踩高跷\n肚子圆圆红又亮，里面点火外面光，过年高高挂门上|打一过年用品|灯笼|鞭炮|年画'},
+lamp:{games:['riddles','couplets'],greet:'元宵节快乐！吃碗汤圆，猜猜灯谜。',riddles:'灯里点火马儿跑，转来转去跑不掉|打一种灯|走马灯|台灯|路灯\n纸条挂在灯下面，字里藏着小机关，人人抬头动脑筋|打一元宵活动|猜灯谜|写春联|放风筝\n圆圆白白似珍珠，滚到锅里水面浮，咬开一口甜又香，正月十五家家煮|打一食物|汤圆|饺子|馄饨\n左看像灯笼，右看像灯笼，正月十五街上走，孩子提着乐融融|打一节日用品|花灯|风筝|气球',couplets:'花灯照彩千家喜|明月生辉万户圆\n天上一轮明月满|人间万盏彩灯红'},
+qingming:{games:['sayings','words'],greet:'今天是清明，是想念亲人的日子。想聊聊他们，我陪您。',sayings:'梨花风起正清明|游子寻春半出城|家家门外雨初停|牧童归去笛声声',words:['踏青时节','草长莺飞 春意盎然 春光明媚 桃花流水 春风拂面 杨柳依依 生机勃勃 莺飞燕舞']},
+duanwu:{games:['riddles','sayings'],greet:'端午安康！粽子好吃，也别吃太多。',riddles:'叶子香，插门旁，端午用它赶虫忙|打一植物|艾草|柳枝|荷叶\n头在水上昂，身子细又长，许多人儿一齐划，鼓声震天响|打一端午用品|龙舟|竹筏|渔网\n三角四棱长，珍珠肚里藏，想尝珍珠味，解带脱衣裳|打一食物|粽子|饺子|花生',sayings:'未食端午粽|寒衣不可送|月饼不能碰|扇子不能动\n粽子香，香厨房|艾叶香，香满堂|月饼圆，圆又甜|年糕黏，黏牙床'},
+qixi:{games:['sayings','words'],greet:'今天是七夕，牛郎织女相会的日子。',sayings:'迢迢牵牛星|皎皎河汉女|闪闪挂夜空|年年望东风\n两情若是久长时|又岂在朝朝暮暮|何必要山高水远|自然会白头到老',words:['鹊桥相会','牛郎织女 天作之合 心心相印 情投意合 比翼双飞 一往情深 相濡以沫 形影不离']},
+moon:{games:['sayings','riddles'],greet:'中秋快乐！愿您月圆人团圆。',sayings:'海上生明月|天涯共此时|人间庆团圆|银河照九州\n今夜月明人尽望|不知秋思落谁家|家家举杯赏桂花|小儿拍手笑哈哈\n月到中秋|分外明|没有光|像把刀\n嫦娥应悔偷灵药|碧海青天夜夜心|玉兔陪伴到天明|人间天上两茫茫',riddles:'金黄小花米粒大，八月开放香万家|打一花名|桂花|荷花|梅花\n偷吃仙药飞上天，住在月宫年复年|打一神话人物|嫦娥|织女|王母娘娘\n圆圆像月亮，切开大家尝，中秋一家坐，又甜又是香|打一食物|月饼|西瓜|汤圆\n不在山林不在田，月宫捣药许多年|打一神话动物|玉兔|凤凰|麒麟'},
+chongyang:{games:['sayings','couplets'],greet:'重阳节快乐！今天是敬老的日子，祝您健康长寿。',sayings:'待到重阳日|还来就菊花|登山看落霞|同饮一壶茶\n莫道桑榆晚|为霞尚满天|明日又一年|早些回家园\n采菊东篱下|悠然见南山|归来月满天|凉风拂衣衫',couplets:'福如东海长流水|寿比南山不老松'},
+dongzhi:{games:['sayings','riddles'],greet:'今天是冬至，吃碗饺子或汤圆暖暖身子。',sayings:'天时人事日相催|冬至阳生春又来|大雪纷飞梅又开|年年岁岁燕归来\n一九二九不出手|三九四九冰上走|三九四九河边柳|三九四九开花否',riddles:'白天最短夜最长，家家吃饺子或汤圆|打一节气|冬至|立春|夏至'}
+};
+
+const BANK={sayings:{list:SAY,n:8,to:x=>({q:x[0],a:x[1],o:x.slice(1,4)})},riddles:{list:RID,n:6,to:x=>({q:x[0],c:x[1],a:x[2],o:x.slice(2,5),w:x[5]||''})},
+  couplets:{list:CPL,n:5,to:(x,r)=>({q:x[0],a:x[1],o:x[3]?x.slice(1,4):[x[1],...mix(CPL.filter(y=>y[0]!==x[0]&&!y[2]&&y[1].length===x[1].length),r).slice(0,2).map(y=>y[1])]})}};
+/* questions.txt holds the approved monthly questions, one per line. Lines that don't fit are skipped. */
+function addQuestions(text){let from='9999';
+  for(const raw of text.split(/\r?\n/)){const line=raw.trim(),d=line.match(/^== (\d{4}-\d\d-\d\d)/);if(d){from=d[1];continue}
+    const[t,...x]=line.split('|').map(v=>v.trim()),kd=KINDS.find(k=>NAME[k]===t);if(!kd||kd==='sudoku'||x.slice(0,kd==='riddles'?5:x.length).some(v=>!v)||FROM.has(kd+x[0]))continue;
+    if(kd==='words'){const w=(x[1]||'').split(/\s+/);if(THEMES[x[0]]||w.length<6||w.some(v=>[...v].length!==4))continue;THEMES[x[0]]=w.join(' ')}
+    else{const b=BANK[kd].list,o=kd==='riddles'?x.slice(2,5):x.slice(1,4);if(b.some(y=>y[0]===x[0]))continue;
+      if(kd==='couplets'?x.length!==2||![5,7].includes(x[0].length)||x[0].length!==x[1].length:new Set(o).size!==3)continue;b.push(x)}
+    FROM.set(kd+x[0],from)}
+  seen.clear()}
+async function getQuestions(){let text='';
+  try{const q=await within(fetch('questions.txt',{cache:'no-cache'}),4000);if(!q.ok)throw 0;text=await within(q.text(),4000);if(!text.includes('=='))throw 0;try{localStorage.setItem('robin:questions',text)}catch{}}
+  catch{try{text=localStorage.getItem('robin:questions')||''}catch{text=''}}
+  try{addQuestions(text)}catch{}}
+// Two festival questions a day where there are enough, so a long festival doesn't repeat itself.
+const festQ=(kind,k)=>{const f=fest(k),t=f&&FEST[f[0]][kind];if(!t)return[];const a=cut(t),days=f[0]==='cny'?4:['lamp','duanwu','moon'].includes(f[0])?2:1,n=Math.ceil(a.length/days);return a.slice(f[2]*n,f[2]*n+n)};
+function makeQuiz(kind,k){const b=BANK[kind],r=rng(k+kind),own=festQ(kind,k),ids=choose(kind,k,b.list.map(x=>x[0]),d=>b.n-festQ(kind,d).length);
+  return{qs:[...own,...ids.map(q=>b.list.find(x=>x[0]===q))].map(x=>{const q=b.to(x,r);return{...q,o:mix(q.o,r)}}),ans:[],secs:0,hints:0,done:false}}
+const LAMP='<svg viewBox="0 0 84 120" aria-hidden="true"><path d="M42 0v16M42 84v34M34 88v22M50 88v22" stroke="#d99a1c" stroke-width="4"/><ellipse cx="42" cy="50" rx="40" ry="32" fill="#c4220f"/><path d="M42 18c-24 12-24 52 0 64c24-12 24-52 0-64Z" fill="#e2452a"/><path d="M24 17h36M24 84h36" stroke="#e9b949" stroke-width="8"/></svg>';
+function quiz(){
+  const kd=kind;if(/[a-z]/i.test(G[kd]?.qs?.[0]?.q||''))delete G[kd];const g=G[kd]??=makeQuiz(kd,day),unit=kd==='riddles'?'题':kd==='couplets'?'副':'句';
   $('game').onkeydown=null;let n=g.ans.length,shown=false;
-  const draw=()=>{if(n>=g.qs.length){$('game').innerHTML='<h2>今天的句子</h2><ul>'+g.qs.map(q=>`<li>${esc(q.q)}，<b>${esc(q.a)}</b></li>`).join('')+'</ul>';return}
-    const q=g.qs[n],p=g.ans[n]?.pick;$('game').innerHTML=`<p>第${n+1}句，共${g.qs.length}句。下半句是什么？</p><p class="saying">${esc(q.q)}，……</p><div class="opts" style="margin-top:18px">${q.o.map((o,i)=>`<button data-o="${i}" ${shown?'disabled':''} class="${shown?(o===q.a?'right':o===p?'wrong':''):''}">${esc(o)}</button>`).join('')}</div>${shown?`<p class="msg" role="status" style="margin-block:18px">${p===q.a?'答对了！':`正确的下半句是“${esc(q.a)}”。`}</p><button class="main" id="nx">${n+1<g.qs.length?'下一句':'看看成绩'}</button>`:''}`;if(shown)$('nx').focus()};
+  const end=()=>finish(kd,g,{score:g.ans.filter(a=>a.ok).length+'/'+g.qs.length});
+  const draw=()=>{if(n>=g.qs.length){$('game').innerHTML='<h2>今天的题目</h2><ul class="ans">'+g.qs.map(q=>`<li>${esc(q.q)}${kd==='riddles'?'：':'，'}<b>${esc(q.a)}</b></li>`).join('')+'</ul>';return}
+    const q=g.qs[n],p=g.ans[n]?.pick,ok=p===q.a,head=`<p>第${n+1}${unit}，共${g.qs.length}${unit}。`;
+    const opts=`<div class="opts">${q.o.map((o,i)=>`<button data-o="${i}" ${shown?'disabled':''} class="${shown?(o===q.a?'right':o===p?'wrong':''):''}">${esc(o)}</button>`).join('')}</div>`;
+    const top=kd==='riddles'?`${head}${esc(q.c)}。</p><div class="lamp">${LAMP}<p class="saying">${esc(q.q)}</p></div>${opts}`
+      :kd==='couplets'?`${head}右边是上联，请选下联。</p><div class="cpl"><div class="strips"><div aria-label="下联">${shown?esc(q.a):'？'}</div><div aria-label="上联">${esc(q.q)}</div></div>${opts}</div>`
+      :`${head}下半句是什么？</p><p class="saying" style="margin-bottom:18px">${esc(q.q)}，……</p>${opts}`;
+    const tell=ok?'答对了！':kd==='riddles'?`谜底是“${esc(q.a)}”。`:kd==='couplets'?`下联是“${esc(q.a)}”。`:`正确的下半句是“${esc(q.a)}”。`;
+    $('game').innerHTML=top+(shown?`<p class="msg" role="status" style="margin-block:18px">${tell}${q.w?esc(q.w)+'。':''}</p><button class="main" id="nx">${n+1<g.qs.length?'下一'+unit:'看看成绩'}</button>`:'');if(shown){$('nx').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'})}};
   $('game').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.id==='nx'){n++;shown=false;draw();if(n>=g.qs.length&&!g.done)finish('sayings',g,{score:g.ans.filter(a=>a.ok).length+'/'+g.qs.length});return}
+    if(b.id==='nx'){n++;shown=false;draw();if(n>=g.qs.length&&!g.done)end();else scrollTo(0,0);return}
     if(shown)return;const q=g.qs[n],p=q.o[+b.dataset.o];g.ans.push({pick:p,ok:p===q.a});shown=true;keepG();draw()};
-  draw();if(n>=g.qs.length&&!g.done)finish('sayings',g,{score:g.ans.filter(a=>a.ok).length+'/'+g.qs.length});
+  draw();if(n>=g.qs.length&&!g.done)end();
 }
 
 /* ---------- chat ---------- */
@@ -421,8 +709,10 @@ Name: ${P.name||'not given yet; you may ask what to call them'}
 They like to talk about: ${P.likes||'not filled in yet'}
 Contact person: ${P.who||'not filled in'} ${P.tel||''}
 Remembered from past chats: ${M.facts.map(f=>`${f.text} (noted ${f.on})`).join(' | ')||'nothing yet'}
-Games: 数独 is sudoku; 找成语 is finding idioms in a grid; 接下句 is completing proverbs and verses.
-Puzzle of the day: ${NAME[pick()]}
+Games: 数独 is sudoku; 找成语 is finding idioms in a grid; 接下句 is completing proverbs and verses; 猜灯谜 is lantern riddles; 对对联 is choosing the matching second line of a couplet.
+Today's three games: ${games(day).map(k=>NAME[k]).join('、')}
+Questions missed today: ${['sayings','riddles','couplets'].flatMap(k=>(G[k]?.ans||[]).map((a,i)=>a.ok?'':G[k].qs[i].q+' → '+G[k].qs[i].a)).filter(Boolean).join(' | ')||'none'}
+Lunar date and festivals: ${lunar(day)||'unknown'}; ${fest(day)?'today is '+fest(day)[1]:'no festival today'}${coming(day)?`; ${coming(day).name} is in ${coming(day).n} days`:''}. Mention a festival naturally when it is near; be gentle at 清明.
 Puzzles today: ${today}
 Earlier puzzles:
 ${week}
