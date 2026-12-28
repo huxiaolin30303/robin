@@ -1,0 +1,53 @@
+name: New questions
+
+on:
+  schedule:
+    - cron: '17 14 1 * *'   # the 1st of each month, 9:17 am New York time in winter, 10:17 am in summer
+  workflow_dispatch:        # adds a "Run workflow" button, to run it any time
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency: new-questions
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Skip if the last update is still waiting for you
+        id: waiting
+        run: |
+          n=$(gh pr list --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("questions-"))] | length')
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+          if [ "$n" != "0" ]; then echo "::notice::The last update is still waiting, so nothing new was made."; fi
+
+      - name: Write and check new questions
+        id: make
+        if: steps.waiting.outputs.n == '0'
+        run: node new-questions.mjs
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MODEL: ${{ vars.MODEL }}
+          REPORT: ${{ runner.temp }}/report.md
+
+      - name: Send them to you to approve
+        if: steps.waiting.outputs.n == '0' && steps.make.outputs.count != '0'
+        run: |
+          branch="questions-$(date +%Y-%m-%d)-${{ github.run_id }}-${{ github.run_attempt }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add questions.txt
+          git commit -m "New questions"
+          git push origin "$branch"
+          gh pr create --head "$branch" --base "${{ github.ref_name }}" --title "$TITLE" --body-file "$REPORT" --assignee "${{ github.repository_owner }}"
+        env:
+          TITLE: ${{ steps.make.outputs.title }}
+          REPORT: ${{ runner.temp }}/report.md
